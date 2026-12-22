@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<!-- theme follows the DEVICE system setting; "light dark" keeps the UA's
-     default canvas on-scheme before the stylesheet parses (no flash) -->
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<!-- ONE THEME: black on white (Robert, 2026-12-21). It used to follow the
+     device; the drawings are black line on white, and a dark page turned
+     every one of them into a glowing rectangle. -->
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <!-- GENERATED — build.js replaces this whole tag with site_title from
      content/site.json. Do not hand-edit: the CMS is the source of truth
      and the next build overwrites it. Deliberately not the real name, so
@@ -70,18 +70,14 @@
     font-weight: 400; font-style: italic; font-display: swap;
   }
 
-  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  html, body { margin: 0; padding: 0; background: #fff; overflow: hidden; }
   /* WebKit inflates text on rotation to landscape unless told not to —
      this pins every size to its authored px value in both orientations */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  @media (prefers-color-scheme: light) {
-    html, body { background: #fff; }
-  }
 
   #noiselab {
-    /* the whole theme is these two values — .light swaps them */
-    --bg:  #000;
-    --ink: #fff;
+    --bg:  #fff;
+    --ink: #000;
     /* THE GREYS — everything that is not ink and not background. Ink is what
        is ACTIVE; grey is what is merely present. Three jobs, so three tokens
        (STYLE-GUIDE.md, Colour), each the one place its value is written:
@@ -100,7 +96,7 @@
        needs. Lines and decoration never needed that ratio; words did, so the
        words got a grey of their own.
 
-       STILL NOT SWAPPED BY .light — Robert's call (2026-10-10). 117,117,126 is
+       ONE FIXED GREY — Robert's call (2026-10-10). 117,117,126 is
        the one grey that clears 4.5:1 on BOTH fields, 4.60 on black and 4.56
        on white, so the single fixed grey survives, at the price of no margin
        above the minimum. Rejected: a grey per theme at ~5.5:1 each — more
@@ -129,10 +125,6 @@
        every other element here: a wider window fits more pictures in a row,
        never taller ones. */
     --g-row: 160px;
-    /* widest a HERO image may draw. Unlike the wordmark's conservative cap,
-       a lead image is content and earns room — but it still stops growing
-       so a 27in monitor gains surrounding space, not a bigger picture. */
-    --hero-max: 720px;
     /* THE TASKBAR RULE, APPLIED TO TYPE. The icon cell stops at 50px, the
        wordmark at 320, the hero at 720, the l-grid cell at 200 — body copy
        was the last element still growing with the viewport. It stops too
@@ -196,21 +188,6 @@
     overflow: hidden;
     position: relative;                       /* anchors #nl-window */
   }
-  /* TWO CLASSES, ONE PER THEME, and .dark is not redundant with the bare
-     #noiselab defaults. The media query below is the PRE-BOOT state, and a
-     media query carries no specificity of its own — so on a light device the
-     only thing that can say "dark" louder than it is a class on the same id.
-     Without .dark, JS could turn the theme light but never back, which is
-     invisible while JS only ever agrees with the device and breaks the moment
-     it does not (?dark on a light phone: DOM half white, canvas half black).
-     setTheme() writes both, so the JS is the single authority once it runs. */
-  #noiselab.light { --bg: #fff; --ink: #000; }
-  #noiselab.dark  { --bg: #000; --ink: #fff; }
-  /* pre-boot correctness on light-scheme devices (JS re-applies at boot).
-     Must come AFTER the base #noiselab rule or the dark defaults win. */
-  @media (prefers-color-scheme: light) {
-    #noiselab { --bg: #fff; --ink: #000; }
-  }
   #noiselab * { box-sizing: border-box; margin: 0; padding: 0; }
 
   /* the two halves — no longer a fixed 50/50: the GRID half is sized by JS to
@@ -238,7 +215,7 @@
   #nl-grid    { flex: 0 0 auto; height: 50%; }
 
   /* menu half — the icon grid (canvas sized in JS) */
-  /* the hairline is the seam between the halves — the decoration grey holds on both themes */
+  /* the hairline is the seam between the halves — the decoration grey */
   #nl-grid  { display: flex; align-items: center; justify-content: center;
               border-top: 1px solid var(--rule); }
   /* THE SEAM IS NOT DRAWN UNTIL THE LAYOUT IT DIVIDES EXISTS. With a shader
@@ -381,18 +358,25 @@
     #noiselab.nogl #nl-keys [data-key]:hover { color: var(--ink); }
   }
 
-  /* ------------------------------------------------ contact: inactive (about) */
-  /* Centered in the contact half. Empty at rest (slot kept for future copy);
-     non-interactive. */
+  /* ------------------------------------------------ THE LANDING PAGE
+     The name, and the arrow as its mark (Robert, 2026-12-21). It is what the
+     content half shows whenever nothing is open: on arrival, under ALL, and
+     under a section. The arrow is U+21AF, the downwards zigzag arrow, DRAWN:
+     the typeface has no such glyph, and a fallback font would give every
+     device a different one. It points down at the icon row, which is where
+     to go next. Non-interactive. */
   #nl-about {
     position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    text-align: center;
-    font-size: 11px; line-height: 1.8; letter-spacing: 0.05em;
+    display: flex; align-items: flex-end;
+    padding: calc(var(--nl-m, 12px) + 20px) calc(var(--nl-m, 12px) + 22px);
     pointer-events: none;
-    padding: 0 24px;
   }
-  #nl-about .in { max-width: 36ch; }
+  #nl-about-text {
+    display: flex; align-items: flex-end; gap: 0.3em;
+    font-size: clamp(34px, 6.4vw, 104px); line-height: 1;
+  }
+  #nl-about-text h1 { font: inherit; font-weight: 700; letter-spacing: -0.02em; }
+  #nl-about-text svg { display: block; flex: none; height: 1em; width: auto; overflow: visible; }
 
   /* ------------------------------------------------ contact: active (window) */
   /* Absolutely positioned in #noiselab so it can span past the 50% seam.
@@ -483,7 +467,7 @@
   }
   /* FACTS: the detail lines under the title — material, client, year. A list
      to scan, not prose, so smaller, tighter and in the text grey. */
-  #nl-window-text .facts {
+  #nl-window .facts {
     margin: 0 0 20px;
     font-size: 11px; line-height: 1.5;
     color: var(--text-2);
@@ -516,40 +500,21 @@
   #nl-back:focus-visible { color: var(--ink); }   /* :focus-visible: a tapped control keeps focus and would stay ink */
   @media (hover: hover) { #nl-back:hover { color: var(--ink); } }
 
-  /* THE STAGE — where a picture is shown, and the reason the Project layout
-     no longer moves its picture (UX-4). It used to sit LEFT of the text in
-     the overview and jump RIGHT when opened; now the overview's first picture
-     and every opened picture are drawn in ONE box, from its top left corner,
-     so opening a picture swaps it in place.
-
-     PORTRAIT — the phone: the picture runs the column's width at its own
-     shape, no taller than --stage-h (resize() sets it from the window), and
-     the caption follows directly under it. The overview's copy of that box
-     is #nl-hero-col, under the title. Both are capped at the reading measure,
-     because the overview's sits inside the text column and the two must
-     match. The ratio is set inline, so the box has its shape before the
-     picture arrives and nothing below it jumps. */
-  #nl-exp-stage {
-    flex: 0 1 auto; min-height: 0;
-    max-width: min(var(--measure), var(--hero-max));
+  /* THE STAGE — a Collection's opened picture, whole, as large as the window
+     allows. (The Project layout has no picture view: its pages are already
+     that size. See PAGES.) */
+  #nl-exp-stage { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  #nl-exp-fit   { flex: 1 1 auto; min-height: 0; }
+  #nl-exp-img {
+    display: block; width: 100%; height: 100%;
+    object-fit: contain; object-position: center;
   }
-  #nl-exp-img, #nl-hero-col {
-    display: block;
-    width: 100%; height: auto;
-    max-height: var(--stage-h, 60vh);
-    object-fit: contain; object-position: left top;
-  }
-  #nl-hero-col { display: none; margin: 0 0 20px; }
-  #nl-window.l-standard #nl-hero-col { display: block; }
-  /* caption: a bare grey line — no bar, no border — directly under the
-     picture. STATIC: shown when the image has a caption, no show/hide
-     interaction. In portrait it takes whatever height the picture leaves
-     and scrolls past that. 11px, like the facts: secondary words. */
+  /* caption: a bare grey line directly under the picture. STATIC: shown when
+     the image has one. 11px, like the facts: secondary words. Four lines,
+     then it scrolls. */
   #nl-exp-cap {
-    flex: 1 1 auto;
-    min-height: 0;
-    /* a caption is copy, so it takes the same measure as the body */
-    max-width: var(--measure);
+    flex: 0 0 auto;
+    max-width: var(--measure); max-height: calc(6em + 8px);
     overflow-y: auto;
     scrollbar-width: none;
     padding-top: 8px;
@@ -559,121 +524,109 @@
   }
   #nl-exp-cap::-webkit-scrollbar { display: none; }
 
-  /* LANDSCAPE: the window is ALWAYS two-column inside the margins, expanded
-     or not, so the two states share one geometry.
-     OVERVIEW: the text fills the RIGHT column; the picture (#nl-hero) and
-     under it the strip fill the LEFT.
-     EXPANDED: the opened picture takes the hero's box exactly — rows 1 and 2
-     of the expanded grid add up to row 1 of the overview's — and the right
-     column swaps the text for ← title and the caption. Until UX-4 these were
-     the other way round: the picture changed sides when it was opened. */
-  @media (orientation: landscape) {
-    #nl-window {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) var(--car-h, 25%);
-      /* 32px, the spacing step between regions. It was one margin (--nl-m,
-         ~12px), which was room enough beside a wordmark floating in the
-         middle of the column, and is not beside a picture that now runs
-         right up to the column's edge. */
-      column-gap: 32px;
-      row-gap: 10px;
-    }
-    #nl-main { display: contents; }
-    #nl-window-text { grid-column: 2; grid-row: 1 / span 2;
-      /* STRETCH, then let max-width do the stopping. A grid item told to
-         `start` sizes to FIT-CONTENT, which is the wrong question to ask: the
-         width should come from the measure, not from the copy.
+  /* ------------------------------------------------------------- PAGES
+     THE PROJECT LAYOUT (Robert, 2026-12-21). A project is a short run of
+     pages, side by side, one to a screen: swipe, scroll sideways, press an
+     arrow key, click the picture, or pick a dot. It replaces the fixed 720px
+     picture with text at its right and a strip of thumbnails under both,
+     which left most of a laptop blank and made every project look alike.
 
-         The difference is invisible for prose — a paragraph's natural width is
-         enormous, so it hits the cap either way — and catastrophic for anything
-         short. The contact form is the clear case: its labels are single words
-         and its `width: 100%` inputs contribute almost nothing to intrinsic
-         width, so under `start` the whole form collapsed to about the size of
-         one default input and never reached its cap at all.
+     The model is his PDF portfolio, whose 44 spreads repeat four shapes. Each
+     PICTURE names its own (the `page` field), so an arrangement is a list of
+     choices and never a set of coordinates:
+       full    the picture fills the page, cropped to it — an install photo
+       words   the picture beside the title's facts and description
+       half    half a page; two in a row share one
+       whole   the picture uncropped — a drawing. The default.
+     toPages() deals the pictures out.
 
-         Stretched, the item fills its column, max-width clamps it at the
-         measure, and — because it then CANNOT stretch — alignment falls back
-         to start on its own. So the left edge still sits on the gutter and
-         still holds still as the screen grows; that behaviour was never what
-         `start` was buying. */
-      justify-self: stretch; }
-    #nl-car         { grid-column: 1; grid-row: 2; margin: 0; }
-    /* LAYOUTS 'text' and 'form': no image strip, so the copy takes both
-       columns. What each does with that width differs — see l-form below. */
-    #nl-window.l-text #nl-window-text,
-    #nl-window.l-form #nl-window-text { grid-column: 1 / span 2; }
+     Rejected: a freeform canvas. A laptop-wide arrangement does not fit a
+     phone, so it means arranging every project twice, and one description
+     per file cannot be split into placed pieces.
 
-    /* LAYOUT 'grid' is stacked, not columnar: undo the grid container so the
-       portrait arrangement (text above, images below) holds on wide screens
-       too. The image grid wants full width more than the text wants a column. */
-    #nl-window.l-grid            { display: flex; flex-direction: column; }
-    #nl-window.l-grid #nl-main   { display: block; position: relative; }
-    #nl-window.l-grid.x #nl-expand { display: flex; }
-
-    /* THE STAGE, LANDSCAPE: the picture fills the space it is given, whole,
-       from the top left, inside a box no bigger than --hero-max either way —
-       a 27" monitor gains space around the picture, not a bigger picture. */
-    #nl-exp-stage {
-      flex: 1 1 auto;
-      display: flex; flex-direction: column;
-      max-width: var(--hero-max); max-height: var(--hero-max);
-    }
-    #nl-exp-fit { flex: 1 1 auto; min-height: 0; display: flex; }
-    #nl-exp-img { height: 100%; max-height: none; }
-    /* under a stage that flexes, the caption is bounded instead: four lines */
-    #nl-exp-cap { flex: 0 0 auto; max-height: calc(6em + 8px); }
-    #nl-window.l-standard #nl-hero-col { display: none; }
-    /* STRETCHED to its row, not `height: 100%`. WebKit (Safari, the iPhone,
-       Harvest's preview) resolves a percentage height on this grid item
-       against the whole window rather than its row, so a portrait picture
-       ran on under the strip; Chrome got it right, which is why it hid. */
-    #nl-window.l-standard:not(.x) #nl-hero {
-      display: block;
-      grid-column: 1; grid-row: 1;
-      align-self: stretch; justify-self: stretch; min-height: 0;
-      max-width: var(--hero-max); max-height: var(--hero-max);
-      object-fit: contain; object-position: left top;
-    }
-
-    /* THE PICTURE VIEW (Robert, 2026-10-12): opening a picture changes the
-       PICTURE and nothing else. The right column keeps the title, facts and
-       description, and the caption of whichever picture is up sits at the
-       column's foot, beside the strip, as "↖ caption": the arrow points at
-       the picture it describes, which is up and to the left of it. One grid in both views — [picture | words]
-       over [strip | caption] — so the overview's first picture has its
-       caption there too.
-       Until then opening a picture swapped the whole column for "← TITLE"
-       and the caption, so clicking through the strip hid the words about the
-       work. That ← went back to the overview; it is not drawn here, because
-       the two views now differ only in which picture is up — a thumb moves
-       between them, and Esc still pops a level. The phone's picture view, a
-       column of its own, is unchanged. The other layouts never get here:
-       Text has no pictures, and Collection is a flex column (above). */
-    #nl-window.l-standard #nl-window-text { grid-row: 1; }   /* row 2 is the caption's */
-    #nl-window.l-standard.x #nl-window-text { display: block; }
-    #nl-window.l-standard #nl-expand { display: contents; }
-    #nl-window.l-standard:not(.x) #nl-exp-stage,
-    #nl-window.l-standard #nl-exp-top { display: none; }
-    #nl-window.l-standard.x #nl-exp-stage { grid-column: 1; grid-row: 1; }
-    /* TOP-aligned with the strip, as the words are with the picture, so the
-       arrow holds still while you click through captions of any length. The
-       12px is the strip's own: #nl-car's `margin: 12px 0 0` comes later in
-       this file than the `margin: 0` above meant to cancel it, so it wins and
-       the strip sits 12px into its row. Matched rather than fixed, because
-       fixing it moves the strip, which nobody asked for. */
-    #nl-window.l-standard #nl-exp-cap {
-      grid-column: 2; grid-row: 2; align-self: start;
-      margin-top: 12px;
-      display: flex; gap: 8px;                 /* a long caption wraps clear of the arrow */
-      max-height: 100%; padding-top: 0;
-    }
-    /* the arrow is a pointer, not a control and not words: kept from screen
-       readers by the empty alternative, where the browser knows the syntax.
-       ↖ (Robert, 2026-10-14; it was ←), the typeface's own: measured in it
-       whatever the fallback, unlike the caret's two codepoints (see there) */
-    #nl-window.l-standard #nl-exp-cap::before { content: '\2196'; content: '\2196' / ''; }
+     THE TASKBAR RULE STOPS AT THE PICTURE. Icons, type and controls keep
+     their fixed size; a picture is the work, and gets the room there is. */
+  #nl-pages { height: 100%; display: none; }
+  #nl-window.l-standard #nl-pages { display: block; }
+  #nl-window.l-standard #nl-window-text, #nl-window.l-standard #nl-car { display: none; }
+  #nl-window .pager { height: 100%; display: flex; flex-direction: column; }
+  #nl-window .pages {
+    flex: 1 1 auto; min-height: 0;
+    display: flex; gap: 32px;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;          /* never the browser's Back */
+    scrollbar-width: none;
+    pointer-events: auto;
+    outline: none;
   }
+  #nl-window .pages::-webkit-scrollbar { display: none; }
+  #nl-window .pg {
+    flex: 0 0 100%; min-width: 0; height: 100%;
+    scroll-snap-align: start; scroll-snap-stop: always;
+    display: grid; gap: 32px;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  /* a pair shares its two rows, so a caption under one picture does not make
+     that picture smaller than its neighbour */
+  #nl-window .pg.half.two { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); row-gap: 0; }
+  #nl-window .pg.words.pic { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+  #nl-window .pg figure { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  #nl-window .pg.half.two figure { grid-row: span 2; display: grid; grid-template-rows: subgrid; }
+  #nl-window .pg img {
+    flex: 1 1 auto; min-height: 0; width: 100%; height: 100%;
+    display: block; cursor: pointer;
+    object-fit: contain; object-position: center;
+    user-select: none; -webkit-user-select: none;
+  }
+  #nl-window .pg.words img { object-position: left top; }
+  #nl-window .pg.full img  { object-fit: cover; }
+  #nl-window .pg figcaption {
+    flex: none; max-width: var(--measure);
+    padding-top: 8px;
+    font-size: 11px; line-height: 1.5;
+    color: var(--text-2);
+  }
+  #nl-window .pg .words-col { min-height: 0; max-width: var(--measure); overflow-y: auto; scrollbar-width: none; }
+  #nl-window .pg .words-col::-webkit-scrollbar { display: none; }
+
+  /* PORTRAIT: the same pages, stacked. Nothing is cropped (a landscape photo
+     filling a phone would lose half of itself), and the words page scrolls
+     as one column, picture first. */
+  @media (orientation: portrait) {
+    #nl-window .pg.words.pic { display: block; overflow-y: auto; scrollbar-width: none; }
+    #nl-window .pg.words.pic::-webkit-scrollbar { display: none; }
+    #nl-window .pg.words.pic figure { margin-bottom: 20px; }
+    #nl-window .pg.words.pic img { height: auto; max-height: 60vh; }
+    #nl-window .pg.words .words-col { overflow: visible; }
+    #nl-window .pg.half.two { grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr); gap: 12px; }
+    #nl-window .pg.half.two figure { grid-row: auto; display: flex; }
+    #nl-window .pg.full img { object-fit: contain; }
+  }
+
+  /* THE DOTS: which page, and how many. They replaced the thumbnails. Each is
+     a 7px mark in a 20px target. More than DOTS_MAX of them stop being
+     countable, so a long collection says "12 / 142" instead. */
+  #nl-window .dots {
+    flex: 0 0 20px; margin: 10px 0 0 -6px;
+    display: flex; align-items: center;
+    font-size: 11px; line-height: 20px; color: var(--text-2);
+    pointer-events: auto;
+  }
+  #nl-window .dots button {
+    flex: 0 1 20px; min-width: 9px; height: 20px;
+    padding: 0; border: 0; background: none; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  #nl-window .dots button::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    border: 1px solid var(--edge);
+  }
+  #nl-window .dots button[aria-current]::before { background: var(--ink); border-color: var(--ink); }
+  @media (hover: hover) { #nl-window .dots button:hover::before { border-color: var(--ink); } }
+  #nl-window .dots .n { padding-left: 6px; }
+  #nl-window > .dots { display: none; }
+  #nl-window.x > .dots { display: flex; }
 
   /* ------------------------------------------------- the sibling row
      TWO OR MORE WORKS UNDER ONE CLIENT. The icon is the client; this row is
@@ -695,7 +648,7 @@
      column with a measure, so a fourth or fifth work becomes a second line
      rather than a horizontal scroll. Nothing here changes size — only the
      count does. The taskbar rule, applied to a list of names. */
-  #nl-window-text .sibs {
+  #nl-window .sibs {
     display: flex;
     flex-wrap: wrap;
     /* the 8px of tap target each label carries is taken back on the left so
@@ -703,7 +656,7 @@
        trade the footer strip makes with its padding */
     margin: 0 0 20px -8px;
   }
-  #nl-window-text .sib {
+  #nl-window .sib {
     color: var(--text-2);
     padding: 4px 8px;
     /* the row is navigation, not prose: it does not take the body's line
@@ -711,12 +664,12 @@
        went to 12px — a control keeps its form */
     font-size: 11px; line-height: 1.5; letter-spacing: 0.05em;
   }
-  #nl-window-text .sib.on { color: var(--ink); }
-  #nl-window-text .sib[role="button"] { cursor: pointer; }
-  #nl-window-text .sib:focus { outline: none; }
-  #nl-window-text .sib:focus-visible { color: var(--ink); }   /* the outline is the shared focus rule's, at the end */
+  #nl-window .sib.on { color: var(--ink); }
+  #nl-window .sib[role="button"] { cursor: pointer; }
+  #nl-window .sib:focus { outline: none; }
+  #nl-window .sib:focus-visible { color: var(--ink); }   /* the outline is the shared focus rule's, at the end */
   @media (hover: hover) {
-    #nl-window-text .sib[role="button"]:hover { color: var(--ink); }
+    #nl-window .sib[role="button"]:hover { color: var(--ink); }
   }
 
   /* ---------------------------------------------------------- LAYOUTS
@@ -733,7 +686,7 @@
                    borrowing that name until the two needed to differ — but it
                    takes the WIDER --measure-form instead of the reading
                    measure, because a field is not a line of prose.
-       l-grid      image GRID instead of the strip: the icon grid's rule
+       l-grid      image GRID instead of pages: the icon grid's rule
                    applied to pictures — fixed 16:9 cells (--g-cell, 200px
                    wide), column count adapting to whatever width exists,
                    never the cell size. Stacked in BOTH orientations: text
@@ -824,7 +777,7 @@
   #nl-window.l-grid.more .body { max-height: none; overflow: visible; }
   /* THE SAME FADE WHEREVER THE COPY SCROLLS (Robert, 2026-10-11). Project,
      Text and ABOUT scroll their column in place, and on a phone a tall first
-     picture can leave one sliced line of the description above the strip,
+     picture can leave one sliced line of the description above the dots,
      with nothing to say the rest is there. While there is more below, the
      last visible line fades: the faded edge is this site's scroll
      affordance, as on the icon row. Gone at the end of the scroll; never
@@ -854,9 +807,9 @@
      THESE STILL CHURN. spanify() walks into child elements, so characters
      inside a <strong> or a size span resolve out of noise like any other
      text. Formatting does not opt copy out of the transition. */
-  #nl-window-text strong, #nl-about-text strong { font-weight: 700; }
-  #nl-window-text em,     #nl-about-text em     { font-style: italic; }
-  #nl-window-text u,      #nl-about-text u {
+  #nl-window strong, #nl-about-text strong { font-weight: 700; }
+  #nl-window em,     #nl-about-text em     { font-style: italic; }
+  #nl-window u,      #nl-about-text u {
     text-decoration: underline;
     /* the default underline sits on the baseline and cuts descenders; at
        11px that reads as a strikethrough on g, p and y */
@@ -864,10 +817,10 @@
     text-decoration-thickness: 1px;
   }
   /* weight: light. Bold is <strong>; there is no third weight class. */
-  #nl-window-text .w-l, #nl-about-text .w-l { font-weight: 300; }
+  #nl-window .w-l, #nl-about-text .w-l { font-weight: 300; }
   /* size: small and large. Normal needs no class — it is the absence of one. */
-  #nl-window-text .t-s, #nl-about-text .t-s { font-size: 0.85em; }
-  #nl-window-text .t-l, #nl-about-text .t-l { font-size: 1.27em; }
+  #nl-window .t-s, #nl-about-text .t-s { font-size: 0.85em; }
+  #nl-window .t-l, #nl-about-text .t-l { font-size: 1.27em; }
 
   /* ---- BLOCK STRUCTURE from the rich-text editor -----------------------
      Markdoc emits real elements now, where the old marker layer emitted a
@@ -878,29 +831,29 @@
 
   /* paragraphs replace the old double-break convention. The last one carries
      no trailing space, so a body never pushes the layout below it. */
-  #nl-window-text .body p, #nl-about-text p { margin: 0 0 1em; }
-  #nl-window-text .body p:last-child, #nl-about-text p:last-child { margin-bottom: 0; }
+  #nl-window .body p, #nl-about-text p { margin: 0 0 1em; }
+  #nl-window .body p:last-child, #nl-about-text p:last-child { margin-bottom: 0; }
 
   /* LISTS sit inside the reading measure rather than outdenting past it: the
      text column starts at a left margin everywhere else on the site, and a
      bullet hanging into that margin would be the only thing breaking it. */
-  #nl-window-text .body ul, #nl-window-text .body ol,
+  #nl-window .body ul, #nl-window .body ol,
   #nl-about-text ul, #nl-about-text ol { margin: 0 0 1em; padding-left: 1.4em; }
-  #nl-window-text .body li, #nl-about-text li { margin: 0 0 0.25em; }
+  #nl-window .body li, #nl-about-text li { margin: 0 0 0.25em; }
 
   /* QUOTE — marked by a rule in the margin, not by italics or quotation
      marks, both of which already mean something else here. */
-  #nl-window-text .body blockquote, #nl-about-text blockquote {
+  #nl-window .body blockquote, #nl-about-text blockquote {
     margin: 0 0 1em; padding-left: 1em;
     border-left: 1px solid var(--rule);
   }
-  #nl-window-text .body blockquote p:last-child,
+  #nl-window .body blockquote p:last-child,
   #nl-about-text blockquote p:last-child { margin-bottom: 0; }
 
   /* DIVIDER — a hairline in the same --rule grey as the seam between the two
      halves of the page, so the one horizontal rule in the copy matches the
      one horizontal rule in the layout. */
-  #nl-window-text .body hr, #nl-about-text hr {
+  #nl-window .body hr, #nl-about-text hr {
     border: 0; height: 1px; margin: 1.6em 0;
     background: var(--rule);
   }
@@ -908,7 +861,7 @@
   /* LINK — underlined, offset to clear descenders like the underline mark,
      and inheriting ink rather than introducing a colour. This site has two
      colours; a link is not the place to add a third. */
-  #nl-window-text .body a, #nl-about-text a {
+  #nl-window .body a, #nl-about-text a {
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 0.18em;
@@ -920,20 +873,20 @@
      the caret, the close mark all go grey -> ink on hover. A link starts at
      ink because it is content, so it has to travel the other way to say the
      same thing. Focus matches, for the keyboard. */
-  #nl-window-text .body a:focus, #nl-about-text a:focus { color: var(--text-2); }
+  #nl-window .body a:focus, #nl-about-text a:focus { color: var(--text-2); }
   @media (hover: hover) {
-    #nl-window-text .body a:hover, #nl-about-text a:hover { color: var(--text-2); }
+    #nl-window .body a:hover, #nl-about-text a:hover { color: var(--text-2); }
   }
 
   /* STRIKETHROUGH */
-  #nl-window-text .body s, #nl-about-text s { text-decoration: line-through; }
+  #nl-window .body s, #nl-about-text s { text-decoration: line-through; }
 
   /* INLINE CODE has no button — it is off in the editor. This rule exists
      because Markdoc still honours backticks typed by hand, and unstyled
      <code> would inherit a proportional face and look like a mistake rather
      than a choice. The site ships no monospace, so this borrows the system's
      and accepts that it is the one place a fifth typeface appears. */
-  #nl-window-text .body code, #nl-about-text code {
+  #nl-window .body code, #nl-about-text code {
     font-family: ui-monospace, Menlo, Monaco, monospace;
     font-size: 0.92em;
   }
@@ -988,42 +941,11 @@
   #nl-more:focus-visible { color: var(--ink); }   /* :focus-visible: a tapped control keeps focus and would stay ink */
   @media (hover: hover) { #nl-more:hover { color: var(--ink); } }
 
-  /* EXPANDED inside l-grid. The grid steps aside and the view becomes the
-     standard expanded one: image filling the content area inside the margins,
-     and the strip returns as the FILMSTRIP at the foot so the rest of the set
-     stays reachable — a grid of forty pieces is exactly where you need to keep
-     moving without going back out.
-     #nl-main must flex here: outside the expanded state l-grid pins it to its
-     natural height (text sits on top of the grid), but with no height to fill,
-     the image view collapses instead of filling. */
-  #nl-window.l-grid.x #nl-main   { flex: 1 1 auto; min-height: 0; }
-  #nl-window.l-grid.x #nl-expand { display: flex; flex-direction: column; }
-  #nl-window.l-grid.x #nl-car {
-    display: block;
-    flex: 0 0 var(--car-h, 25%);
-    height: var(--car-h, 25%);
-    margin: 12px 0 0;
-  }
-  /* the cells stop being a grid and become a horizontal strip again: height
-     drives the box and the inline aspect ratio — the picture's own, or square
-     when the collection crops — gives the width */
-  #nl-window.l-grid.x .car {
-    display: flex;
-    /* ONE ROW. A whole-picture collection wraps (see l-grid), and this rule
-       must undo it: left wrapping, the strip broke into rows hidden below its
-       96px and the later pictures could not be scrolled to (Codex, PR #50) */
-    flex-wrap: nowrap;
-    gap: 10px;
-    height: 100%;
-    justify-content: flex-start;
-    overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x proximity;
-  }
-  #nl-window.l-grid.x .car .ph {
-    width: auto; height: 100%;
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-  }
+  /* EXPANDED inside l-grid: the grid steps aside for the picture, with the
+     dots under it. #nl-main must flex here: outside this state l-grid pins it
+     to its natural height, and the picture would have no height to fill. */
+  #nl-window.l-grid.x #nl-main { flex: 1 1 auto; min-height: 0; }
+  #nl-window.l-grid.x #nl-car  { display: none; }
 
   /* --------------------------------------------------- layout: l-form */
   /* One rule, and it is the whole reason this layout has its own name: the
@@ -1046,7 +968,7 @@
      A FIXED BOX, the taskbar rule: whatever the mark's shape, it fits
      160 x 24 from the left edge. It was capped at 320 x 110 when it stood in
      for a picture; beside a 12px title that would shout. */
-  #nl-window-text .wm {
+  #nl-window .wm {
     width: min(100%, 160px); height: 24px;
     margin: 0 0 12px;
     background-color: var(--ink);
@@ -1055,52 +977,16 @@
     -webkit-mask-size: contain;       mask-size: contain;
   }
 
-  /* ------------------------------------------------ the hero (landscape) */
-  /* The Project layout's first picture, in the left column above the strip:
-     the overview's half of THE STAGE (see there). An <img> rather than a
-     background, so it is drawn by exactly the rules the opened picture is.
-     It duplicates the strip's first thumb, so it is hidden from screen
-     readers; the thumb carries the alt text. Shown only by the landscape
-     rule above. */
-  #nl-hero { display: none; pointer-events: none; }
-
-  /* ------------------------------------------------ image carousels (static) */
-  /* #nl-car is the HOST: it owns the pinned footprint at the window's foot —
-     a quarter of the window up to CAR_H_MAX (--car-h from resize()), same
-     place for every selection. Inside it, ONE strip PER ENTRY (unique images per project),
-     display-swapped with the text. STATIC for now — scroll/snap only, no
-     modal or expansion. Pointer events on so swiping never closes the window. */
-  #nl-car {
-    flex: 0 0 var(--car-h, 25%);
-    height: var(--car-h, 25%);
-    margin: 12px 0 0;
-  }
-  #nl-car .car {
-    height: 100%;
-    display: flex; gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    pointer-events: auto;
-    scrollbar-width: none;
-  }
+  /* ------------------------------------------------ a Collection's pictures */
+  /* #nl-car is the HOST: one grid PER ENTRY inside it, display-swapped with
+     the text. Pointer events on, so scrolling never closes the window. */
+  #nl-car .car { pointer-events: auto; scrollbar-width: none; }
   #nl-car .car::-webkit-scrollbar { display: none; }
   #nl-car .ph {
-    flex: 0 0 auto;
-    height: 100%;
-    /* aspect-ratio is set PER THUMB inline: from the image record's stored
-       ratio, or measured on decode when the record omits it */
     background: #808080;                       /* 50% grey base — shows while the image loads */
-    background-size: cover;                    /* thumbs render the image itself (background-image
-                                                  set inline from the entry's image src) */
-    background-position: center;
-    scroll-snap-align: start;
+    background-size: cover; background-position: center;
     cursor: pointer;
   }
-  /* while expanded, the strip doubles as the filmstrip: the active thumb
-     holds full presence, the rest degrade — coherent vs. degraded, in image
-     terms */
-  #nl-car .car.expanded .ph { opacity: 0.4; }
-  #nl-car .car.expanded .ph.on { opacity: 1; }
 
   /* the visible exit: one × for every entry, pinned to the window's corner.
      It does NOT churn — it's a global control, not content: it appears and
@@ -1457,8 +1343,8 @@
      ink on focus as well; the outline is what hover never does. The footer
      labels are the exception: their focus is a bold zigzag (above). */
   #nl-back:focus-visible, #nl-close:focus-visible, #nl-more:focus-visible,
-  #nl-window .send:focus-visible, #nl-field:focus-visible, #nl-window-text .sib:focus-visible,
-  #nl-window-text .body a:focus-visible, #nl-about-text a:focus-visible {
+  #nl-window .send:focus-visible, #nl-field:focus-visible, .dots button:focus-visible, .pages:focus-visible, #nl-window .sib:focus-visible,
+  #nl-window .body a:focus-visible, #nl-about-text a:focus-visible {
     outline: 1px solid var(--ink);
     outline-offset: 2px;
   }
@@ -1481,7 +1367,7 @@
   </div>
   <div id="nl-content">
     <div id="nl-about">
-      <div class="in" id="nl-about-text"><!-- empty at rest; kept for future copy --></div>
+      <div id="nl-about-text"><h1></h1><svg viewBox="0 0 62 100" aria-hidden="true"><path d="M17 0L8.500 48L54 21L43 91M23.500 72L41.500 94.500L62 79" fill="none" stroke="currentColor" stroke-width="10.500" stroke-linejoin="miter"/></svg></div>
     </div>
     <!-- copyright: the second footer line, turned into the right margin
          because the horizontal strip is spent on navigation. Text set in
@@ -1492,14 +1378,8 @@
   <div id="nl-window">
     <span id="nl-close" role="button" tabindex="0" aria-label="Close">&#x00D7;</span>
     <div id="nl-main">
-      <!-- THE HERO: a Project's first picture, in the left column on wide
-           screens, where an opened picture is drawn too. Its phone twin,
-           #nl-hero-col, is moved under the open entry's title. Both are
-           non-churn material, like the images and the marks, and both
-           duplicate the strip's first thumb, so both are hidden from
-           screen readers. -->
-      <img id="nl-hero" alt="" aria-hidden="true" draggable="false">
-      <img id="nl-hero-col" alt="" aria-hidden="true" draggable="false">
+      <!-- PROJECTS: each a run of pages, built in boot(). See PAGES in the CSS -->
+      <div id="nl-pages"></div>
       <div id="nl-window-text"><!-- per-entry TEXT built in boot() from CONTENT via the adapter --></div>
       <!-- expanded-image view: display-swaps with the text region ('x' class).
            Swipe = prev/next; captions are static content below the image. -->
@@ -1520,11 +1400,7 @@
          Sits between the text region and the images because that is exactly
          where it acts. Non-churn: it is a control, not copy. -->
     <span id="nl-more" role="button" tabindex="0" aria-expanded="false" aria-label="Read more"></span>
-    <!-- carousel HOST, pinned to the window's foot — the POSITION is shared,
-         the carousels are not: one strip per entry is built in boot() from
-         each entry's images and display-swapped in sync with the text. The
-         contact form has none (the host collapses and the form takes the
-         full height). -->
+    <!-- a Collection's grid, one per entry, built in boot() -->
     <div id="nl-car"></div>
   </div>
 
@@ -1596,19 +1472,20 @@
        text      copy only, full width — ABOUT and the contact form
      `.x` (image expanded) composes on top of any layout.
    - Image expand: in-flow display swap ('x' class); swipe = prev/next;
-     captions static below the image; the strip becomes the filmstrip.
+     captions static below the image; dots say which one. Collections
+     only: a Project is pages, and its pictures are already large.
      Per-entry `expand` decides whether images open at all.
    - IMAGES: one upload each; every view loads a host-resized version via
      IMAGE_TRANSFORM (the deploy seam, wired to Netlify's Image CDN) — the
-     strip at the rung fitThumbs() measures off the rendered thumbnail, the
-     expanded view at EXPAND_W. Nothing asks for the camera original any more.
+     grid at the rung fitThumbs() measures off the rendered cell, a page at
+     the width pageW() says it is drawn. Nothing asks for the camera original any more.
      Records carry `ratio` so the page never downloads an image to measure it.
    - ROUTING: state has an ADDRESS. #section/slug/image mirrors the three
      state values; applyRoute() drives the same setters the pointer does, so
      there is one code path per transition, not two. Slugs come from titles
      (survive reordering). Deeper = push, sibling = replace, so back pops a
      LEVEL: image -> project -> rest, the same ladder as Escape.
-   - Theme: system prefers-color-scheme -> CSS vars + GL clear / uInk.
+   - Theme: one, black on white. --bg / --ink in CSS, BG / INK / DIM for GL.
    - COPYRIGHT: the second footer line, rotated 90° into the right margin,
      reading bottom-to-top, one margin above the seam. The horizontal strip
      was already spent on navigation. Text lives in CONTENT.copyright.
@@ -1660,15 +1537,9 @@
   // Turning it off changes WHERE the cut lands; see applyContact.
   const TEXT_CHURN = false;
 
-  // THE STRIP AND THE STAGE (UX-4). The strip of thumbnails at the window's
-  // foot was a flat quarter of the window's height: ~155px on a laptop, a
-  // quarter of everything the window could show, spent on previews. It is
-  // still a quarter, but never taller than CAR_H_MAX; past that the room goes
-  // to the picture. STAGE_FRAC is the tallest a picture may be in portrait,
-  // as a share of the window, so the title above it and the caption or copy
-  // under it keep room. Both are written as CSS variables by setWinVars().
-  const CAR_H_MAX  = 86;        // px — 96 until 2026-10-11 (Robert: thumbs ~10% shorter)
-  const STAGE_FRAC = 0.6;
+  // THE DOTS. Past this many they stop being countable and the row says
+  // "12 / 142" instead. PICNIC BASKET, at 30, is the longest run of dots.
+  const DOTS_MAX = 30;
 
   // GRID REORGANISATION (see NOTES-GRID-MOTION.md). A section switch displaces
   // every icon while it is churned, so the grid ARRIVES SOMEWHERE rather than
@@ -1907,8 +1778,8 @@
   // relayout). Every rate is per SECOND and integrated against real dt, so the
   // gesture feels identical on a 60Hz phone and a 120Hz one.
   //
-  // NAMING: this file already had a "carousel" — the image strip pinned at
-  // the foot of the window (#nl-car, --car-h). That one is unrelated. This is
+  // NAMING: "car" in this file is a Collection's grid of pictures (#nl-car),
+  // named when it was a strip. That one is unrelated. This is
   // the MENU ROW, and everything belonging to it is ROW_ / row.
   // THE GLIDE IS A BEARING, NOT A BRAKE. Friction is the e-folds per second of
   // the coast: bigger stops sooner. iOS UIScrollView decelerates at about
@@ -2057,16 +1928,17 @@
                             and no caption line appears.
                     alt     Screen-reader description of the image.
                     thumb   Optional override. Only needed if you ever want a
-                            hand-picked crop in the strip instead of the
+                            hand-picked crop in the grid instead of the
                             automatic resize of `src`.
        layout   — OPTIONAL. Which window arrangement this project uses, by
                   name: 'standard' (default), 'grid', or 'text'. A section can
                   set its own default via `layout` on the section; a project's
                   own value always wins. Unknown names fall back to standard.
-                    standard  "Project" in the editors. The first picture
-                              large, the strip of the rest at the foot, the
-                              copy beside (wide) or under the picture (phone);
-                              an opened picture takes the first one's place
+                    standard  "Project" in the editors. A run of pages,
+                              turned sideways, with dots. Each picture's
+                              `page` says how it sits: full (fills it),
+                              words (beside the copy), half (two share one),
+                              whole (uncropped; the default). toPages()
                     grid      "Collection". A short introduction, then every
                               picture in a grid that fills the rest and
                               scrolls — whole, or cropped square (`crop`)
@@ -2192,9 +2064,8 @@
   /* --------------------------------------------------- how wide to ask for
 
      THE THUMB MEASURES ITSELF. It used to be a constant, and a constant is a
-     second copy of a number CSS already owns: the strip's height is --car-h,
-     the grid's cell is --g-cell, and a portrait phone overrides both. Change
-     any one of those and a hard-coded width does not follow — the thumbnails
+     second copy of a number CSS already owns: the
+     grid's cell is --g-cell, and a portrait phone overrides it. Change it and a hard-coded width does not follow — the thumbnails
      go quietly soft, months later, with nothing to connect the two edits.
      fitThumbs() reads the box off the rendered element instead, so the CSS
      stays the single source of truth for how big a thumbnail is.
@@ -2219,20 +2090,11 @@
     return WIDTH_STEPS.find(w => w >= want) || WIDTH_STEPS[WIDTH_STEPS.length - 1];
   }
 
-  /* THESE THREE STAY CONSTANTS, and the difference is not inconsistency.
-     A constant is safe wherever it is a CEILING the element cannot grow past;
-     it is unsafe wherever the element's size is a knob. The wordmark and the
-     stage are capped by CSS at 160 and 720 CSS px, so 2x of each is a
-     ceiling. The thumbnail was the one whose size a stylesheet edit could
-     change, which is why it is the one that now measures.
-     ONE WIDTH FOR THE HERO AND AN OPENED PICTURE (UX-4). The opened picture
-     had no width rule and asked for 2048; it is drawn in the hero's box now,
-     under the same 720 cap, so it asks for the hero's width — and the first
-     picture opened is the very URL the hero already holds. */
-  const MARK_W   = 320;   // wordmark — capped at 160px wide by CSS, at 2x
-  const HERO_W   = 1440;  // the stage — capped at 720px by CSS, at 2x
-  const EXPAND_W = HERO_W;  // an opened picture — the same box, see above
-  const PROBE_W  = WIDTH_STEPS[0];   // only ever loaded to READ A SHAPE (the
+  /* A CONSTANT is safe wherever it is a CEILING the element cannot grow past
+     (the wordmark, capped at 160px by CSS); wherever the size is a knob, or
+     follows the window, it is measured: fitThumbs() and pageW(). */
+  const MARK_W  = 320;               // wordmark — 160px at 2x
+  const PROBE_W = WIDTH_STEPS[0];    // only ever loaded to READ A SHAPE (the
                                      // no-ratio fallback), never to be looked at
 
   // any source URL -> the URL to actually load at a given display width.
@@ -2242,7 +2104,7 @@
     if (HAS_IMAGE_CDN && IMAGE_TRANSFORM && !src.startsWith('data:')) return IMAGE_TRANSFORM(src, w);
     return src;
   }
-  // one image record -> the URL the STRIP should load at a given rung
+  // one image record -> the URL the GRID should load at a given rung
   // (an explicit `thumb` in the record still wins outright: it is a hand-made
   // crop, not a resize, and no width we could ask for would reproduce it)
   function thumbURL(im, w) { return im.thumb || sized(im.src, w); }
@@ -2258,14 +2120,13 @@
      site, against 20–40 ms once made). A request that starts at the tap is a
      wait the visitor watches. So there are four tiers, and none of them holds
      anything back:
-       1. AT REST, after the page has loaded — every project's FIRST SCREEN
-          (its hero and the thumbs that fill the strip), in row order, a few
-          at a time. warmFirstViews() in boot().
-       2. ON OPEN — what is on screen goes first; the rest of the strip goes
-          the moment those have landed, or the moment the strip is scrolled.
-          fitThumbs() below.
-       3. ON PRESS — a thumb starts its full-size picture on the way DOWN; the
-          tap commits on the way up.
+       1. AT REST, after the page has loaded — every project's FIRST PAGE,
+          in row order, a few at a time. warmFirstViews() in boot().
+       2. ON OPEN — the page on screen goes first, then the next one, then the
+          rest in order (loadPages()). A Collection: the cells on screen, then
+          the rest (fitThumbs() below).
+       3. ON PRESS — a Collection's cell starts its full-size picture on the
+          way DOWN; the tap commits on the way up.
        4. WHILE EXPANDED — the pictures one swipe away either side.
 
      HELD, NOT JUST REQUESTED. The host serves these with max-age=0, so the
@@ -2278,7 +2139,6 @@
      until a picture is nearly on screen, which is the pop-in this exists to
      prevent. The site is furniture; its mechanism should not be watched. */
   const held = new Map();     // url -> Image, kept so the bytes stay in memory
-  let heroLoad = null;        // the open entry's hero, while it is in tier 2
   function warm(url, pri) {
     let im = held.get(url);
     if (!im) {
@@ -2300,25 +2160,24 @@
      - A BOX OF ZERO IS SKIPPED, not treated as tiny. A hidden entry (display:
        none until it is switched to) measures zero, and painting it would put
        its images on the wire while nothing is showing them. Skipping keeps
-       hidden strips off the network, which is the behaviour the strip has
-       always had.
+       hidden grids off the network.
      - IT NEVER GOES DOWN. Rotating a phone back, or collapsing an expanded
        image, can leave a thumb smaller than it was a moment ago. Re-asking at
        the lower rung would spend a fresh download to end up with a WORSE
        picture, when the bigger one is already sitting in the browser cache.
        Up is a real improvement; down is never worth a request.
 
-     AND ONE ORDER (tier 2 above). A thumb inside the strip's visible box, and
-     the hero, go first; every other thumb is painted once those have landed.
+     AND ONE ORDER (tier 2 above). A thumb inside the grid's visible box
+     goes first; every other thumb is painted once those have landed.
      Sent together, seventy off-screen thumbs split the connection with the
      three on screen, and the part you are looking at arrives LAST. They are
-     not held back for long: the strip is released in full the moment the
-     first screen is in, or the moment the strip is scrolled, whichever comes
+     not held back for long: the grid is released in full the moment the
+     first screen is in, or the moment the grid is scrolled, whichever comes
      first. */
   function fitThumbs(en) {
     if (!en || !en.thumbs || !en.images) return;
     const view = en.car.getBoundingClientRect();
-    const first = heroLoad ? [heroLoad] : [], rest = [];
+    const first = [], rest = [];
     for (let k = 0; k < en.thumbs.length; k++) {
       const ph = en.thumbs[k];
       const r = ph.getBoundingClientRect();
@@ -2547,50 +2406,20 @@
   if (!gl) rootEl.classList.add('nogl');
 
   // ---------------------------------------------------------------- theme
-  // GL-side theme state. Declared here because the first clear (below) needs
-  // it; setTheme() — down in the system-theme section — is what writes it,
-  // along with the CSS vars and the html/body backgrounds.
-  let BG  = [0, 0, 0];    // clear color
-  let INK = [1, 1, 1];    // icon color (uInk) for a BANDED icon
-  let DIM = [0.5, 0.5, 0.5];   // ...and for one outside the band: the accent
-                               // grey already resolved over BG. See setTheme.
-
-  // THE DEVICE SETTING, READ ONCE, HERE. The live listener stays with the rest
-  // of the theme machinery further down; only this read and the first call had
-  // to move, because everything above and below them assumes a resolved theme.
-  const mqLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-
-  // TESTING ONLY: ?light / ?dark pin the theme. The theme still FOLLOWS THE
-  // DEVICE — that decision is untouched — but some browsers will not hand you
-  // both halves of it to test against. Chrome on mobile in an Incognito window
-  // reports dark whatever the phone is set to, which makes every light-mode
-  // path unreachable on the one device this site is built for first. Same
-  // answer as ?nogl: one file with a flag, rather than a second copy that can
-  // be opened by accident. While one is set the live listener is not attached,
-  // so a pinned theme stays pinned if the device flips underneath it.
-  //
-  // location.search ONLY, never the hash — the ?wheel rule: a project slugged
-  // `light` would otherwise turn it on from its own URL.
-  const FORCE_THEME = /[?&]dark\b/.test(location.search)  ? 'dark'
-                    : /[?&]light\b/.test(location.search) ? 'light'
-                    : null;
-  // The one thing a pin cannot reach is the address-bar tint: the theme-color
-  // metas are media-scoped in the head and the browser picks between them
-  // itself. Under ?light / ?dark that strip keeps following the device. It is
-  // browser chrome, not the page, and this flag is for testing the page.
-  if (FORCE_THEME) console.warn('[noiselab] ?' + FORCE_THEME +
-    ' flag set — theme pinned deliberately, the device setting is ignored.');
-
-  // RESOLVE THE THEME BEFORE THE FIRST CLEAR — this call is the fix for a real
-  // bug, not tidiness. The three values above used to be hard-coded DARK and
-  // corrected by setTheme() ~1500 lines later. On a dark device that cost
-  // nothing. On a LIGHT one it left the canvas holding a BLACK buffer from the
-  // clear below until resize() re-cleared it in the right colour — and resize()
-  // runs after the icon bake, which AWAITS every icon image. So a light-mode
-  // load showed a black rectangle for the whole bake: 300x150, the browser's
-  // DEFAULT canvas size, centred above the footer, aligned to nothing in this
-  // layout because it was not this layout's geometry at all.
-  setTheme(FORCE_THEME || (mqLight && mqLight.matches ? 'light' : 'dark'));
+  // The canvas's three colours. One theme, so they are written once, before
+  // the first clear: hard-coding the wrong ones and correcting them later is
+  // what once left a black rectangle on screen for the whole icon bake.
+  const BG  = [1, 1, 1];    // clear color
+  const INK = [0, 0, 0];    // icon color (uInk) for a BANDED icon
+  // ...and for one outside the band: the accent grey. FROM THE CSS TOKEN, so
+  // --accent-rgb stays the one place the colour is written, and RESOLVED OVER
+  // THE BACKGROUND, so the shader stays a one-colour multiply.
+  const DIM = (() => {
+    const a = (getComputedStyle(rootEl).getPropertyValue('--accent-rgb') || '')
+                .split(',').map(x => parseFloat(x) / 255);
+    const acc = a.length === 3 && a.every(x => x >= 0 && x <= 1) ? a : [0.56, 0.56, 0.6];
+    return acc.map((c, i) => c * ACCENT_ALPHA + BG[i] * (1 - ACCENT_ALPHA));
+  })();
 
   // Paint the theme background immediately. The icon bake is async (images
   // decode before the first frame()), so without this the canvas can show an
@@ -2621,7 +2450,7 @@ uniform vec2  uSeed;
 uniform float uAmp;
 uniform float uFreq;
 uniform float uPhase;
-uniform vec3  uInk;   // icon color: white in dark mode, black in light mode
+uniform vec3  uInk;   // icon color: ink, or the accent grey outside the band
 
 // Ashima / Stefan Gustavson 3D simplex noise (webgl-noise, MIT)
 vec3 mod289(vec3 x){ return x - floor(x * (1.0/289.0)) * 289.0; }
@@ -3199,7 +3028,7 @@ void main() {
       default: return;                   // every other key belongs to the page
     }
     ev.preventDefault();                  // arrows would otherwise scroll
-    // CLAMPED, not wrapped. The filmstrip wraps because it is a line; this is
+    // CLAMPED, not wrapped. An opened picture wraps because it is a line; this is
     // a grid, and running off its end would land somewhere unrelated.
     moveFocus(Math.max(0, Math.min(keyEls.length - 1, d)));
   }
@@ -3210,14 +3039,6 @@ void main() {
   // the seam — is exactly canvas + footer reserve. Contact takes the rest.
   // Wide enough for every icon in one row (~950px at 15 icons) reads as a
   // menu bar at the foot of the page.
-  // The strip's height and the phone's tallest picture, from the window's
-  // actual height. The strip is a quarter of it, floored so a short screen
-  // keeps a visible strip and capped (CAR_H_MAX) so a tall one gives the
-  // room to the picture instead.
-  function setWinVars(winH) {
-    rootEl.style.setProperty('--car-h', Math.min(CAR_H_MAX, Math.max(48, winH * 0.25)).toFixed(1) + 'px');
-    rootEl.style.setProperty('--stage-h', (winH * STAGE_FRAC).toFixed(1) + 'px');
-  }
   function resize(force) {
     // the on-screen keyboard collapses 100dvh — re-deriving the grid from that
     // transient viewport makes the page thrash mid-typing. FORCE overrides it
@@ -3280,9 +3101,9 @@ void main() {
       const wb = Math.min(gh + FOOTER_RESERVE + marginPxCss,
                           nlRect.height - marginPxCss - 60);   // keep >=60px of window
       rootEl.style.setProperty('--nl-win-bottom', Math.max(0, wb).toFixed(1) + 'px');
-      setWinVars(nlRect.height - marginPxCss - Math.max(0, wb));
       if (typeof updateMore === 'function') updateMore();
-      fitThumbs(winEntries[winActive]);   // --car-h just moved, so the thumbs did
+      fitThumbs(winEntries[winActive]);
+      refitPages(winEntries[winActive]);
       return;
     }
 
@@ -3340,19 +3161,16 @@ void main() {
     rootEl.style.setProperty('--nl-m', marginPxCss.toFixed(1) + 'px');
     rootEl.style.setProperty('--nl-win-bottom', Math.max(0, winBottom).toFixed(1) + 'px');
 
-    setWinVars(nlRect2.height - marginPxCss - Math.max(0, winBottom));
-
     // the window just changed width: copy re-wraps, so whether it overflows
     // the clamp may have flipped
     if (typeof updateMore === 'function') updateMore();
-    /* AND THE THUMBS JUST CHANGED SIZE. --car-h follows the window,
-       so every resize and every rotation moves them; a portrait phone crossing
-       480px swaps the grid's column rule outright. Unguarded on purpose:
-       resize() is only ever reached from boot() below the point winEntries is
-       built, and from listeners wired later still, so there is no order in
-       which this can run first. fitThumbs() is a no-op unless a box has
-       actually crossed onto a higher rung, which is the common case. */
+    /* AND SO DID THE PICTURES. A portrait phone crossing 480px swaps the
+       grid's column rule outright, and a page is as wide as the window.
+       Unguarded on purpose: resize() is only ever reached from boot() below
+       the point winEntries is built. Both are no-ops unless a box has crossed
+       onto a higher rung. */
     fitThumbs(winEntries[winActive]);
+    refitPages(winEntries[winActive]);
   }
 
   // ----------------------------------------------------- selection + morph
@@ -3510,7 +3328,7 @@ void main() {
                                          // (a deep link does this too)
     const t = winTarget();
     if (t === null)             { contactSet(false); syncRoute(false); return; }
-    if (prevTarget === null)    { setWinContent(t); contactSet(true); }  // rest -> open
+    if (prevTarget === null)    { setWinContent(t); goPage(t, 0, true); loadPages(winEntries[t]); contactSet(true); }  // rest -> open
     else if (t !== prevTarget)  { contactSwap(t); }                      // open -> open
     syncRoute(false);
   }
@@ -4114,45 +3932,6 @@ void main() {
   // Escape. Escape and the ← pop ONE level from an expanded image; the rest
   // eject.
 
-  // ------------------------------------------------------------ system theme
-  // The theme follows the DEVICE display setting (prefers-color-scheme) —
-  // initial state and live changes. One switch, four surfaces: the CSS vars
-  // (--bg/--ink drive every DOM color), the GL clear + uInk, and the
-  // html/body backgrounds (overscroll regions). The bakes are never
-  // touched — the shader recolors the same white-alpha textures.
-  function setTheme(t) {
-    const light = t === 'light';
-    rootEl.classList.toggle('light', light);
-    rootEl.classList.toggle('dark', !light);   // see the two-class note in the CSS
-    BG  = light ? [1, 1, 1] : [0, 0, 0];
-    INK = light ? [0, 0, 0] : [1, 1, 1];
-    // THE ACCENT COMES FROM THE CSS TOKEN, so --accent-rgb stays the ONE place
-    // the colour is written and the canvas reads the same number the
-    // stylesheet does instead of keeping a second copy.
-    //
-    // RESOLVED OVER THE BACKGROUND, not carried as a colour plus an alpha: the
-    // canvas ground is exactly --bg, so accent * 0.9 + bg * 0.1 drawn at full
-    // alpha is pixel-identical to the DOM's rgba(accent, 0.9) on the same
-    // ground — and the shader stays a one-colour multiply, with nothing added
-    // to it and no second blend to get wrong.
-    const a = (getComputedStyle(rootEl).getPropertyValue('--accent-rgb') || '')
-                .split(',').map(x => parseFloat(x) / 255);
-    const ok = a.length === 3 && a.every(x => x >= 0 && x <= 1);
-    const acc = ok ? a : [0.56, 0.56, 0.6];
-    DIM = [0, 1, 2].map(i => acc[i] * ACCENT_ALPHA + BG[i] * (1 - ACCENT_ALPHA));
-    document.documentElement.style.background = light ? '#fff' : '#000';
-    document.body.style.background            = light ? '#fff' : '#000';
-    // (theme-color metas are media-scoped in the head — the browser picks
-    // the matching one itself; no JS update needed)
-  }
-  // mqLight and the FIRST setTheme() call live up at the theme-state block, next
-  // to the GL clear that needs the theme already resolved. Only the live change
-  // listener is here, where the rest of the theme machinery is — and it is not
-  // attached at all under ?light / ?dark, or the device would overrule the pin
-  // the moment it changed.
-  if (!FORCE_THEME && mqLight && mqLight.addEventListener) mqLight.addEventListener('change',
-    (e) => setTheme(e.matches ? 'light' : 'dark'));
-
   // ------------------------------------------------------- footer site nav
   // Kept as spans, not anchors: no href, nothing for a webview to intercept.
   const navEls = Array.from(document.querySelectorAll('#nl-fns > [data-nav]'));
@@ -4386,6 +4165,7 @@ void main() {
     })(el);
     return spans;
   }
+  aboutTxt.querySelector('h1').textContent = CONTENT.siteTitle || '';
   const aboutSpans = spanify(aboutTxt);
 
   // the close mark is a GLOBAL exit, not content: it never churns — it rides
@@ -4415,13 +4195,188 @@ void main() {
   // background (grey base shows while loading) and are tappable (expand /
   // jump / collapse); the expand view reads the SAME records.
   const carHost = document.getElementById('nl-car');
-  // a thumb takes its picture's shape: aspect-ratio for the strip, which sizes
-  // by height, and --r for a collection of whole pictures, which sizes by
-  // width (see l-grid)
+  // a thumb takes its picture's shape: --r for a collection of whole
+  // pictures, which sizes by width (see l-grid)
   const shape = (el, r) => {
     el.style.aspectRatio = r[0] + ' / ' + r[1];
     el.style.setProperty('--r', (r[0] / r[1]).toFixed(4));
   };
+  const landscapeMQ = matchMedia('(orientation: landscape)');
+
+  // ------------------------------------------------- pages (the Project layout)
+  // See PAGES in the CSS for what they are and why.
+  const pagesHost = document.getElementById('nl-pages');
+  const PAGE_KINDS = ['full', 'words', 'half', 'whole'];
+
+  // A project's pictures -> its pages: [{ kind, ims: [indexes], words }].
+  // A picture that names no page is 'whole'. Exactly one page carries the
+  // words: the picture marked for them; else the first that names no page;
+  // else a page of their own, second.
+  function toPages(images, hasWords) {
+    const named = im => PAGE_KINDS.indexOf(im.page) >= 0;
+    let w = hasWords ? images.findIndex(im => im.page === 'words') : -1;
+    if (hasWords && w < 0) w = images.findIndex(im => !named(im));
+    const out = [];
+    images.forEach((im, k) => {
+      const kind = k === w ? 'words' : (named(im) && im.page !== 'words' ? im.page : 'whole');
+      const last = out[out.length - 1];
+      if (kind === 'half' && last && last.kind === 'half' && last.ims.length === 1) last.ims.push(k);
+      else out.push({ kind, ims: [k], words: k === w });
+    });
+    if (hasWords && w < 0) out.splice(1, 0, { kind: 'words', ims: [], words: true });
+    return out;
+  }
+
+  // The dots, for a project's pages and for a Collection's opened picture.
+  // One tab stop, on the current one; the arrow keys move (below). `name(k)`
+  // is what a screen reader hears.
+  function makeDots(host, n, go, name) {
+    host.textContent = '';
+    if (n < 2) return () => {};
+    if (n > DOTS_MAX) {
+      const t = document.createElement('span');
+      t.className = 'n';
+      host.appendChild(t);
+      return k => { t.textContent = (k + 1) + ' / ' + n; };
+    }
+    const bs = Array.from({ length: n }, (_, k) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', name(k));
+      b.addEventListener('click', () => go(k));
+      host.appendChild(b);
+      return b;
+    });
+    return k => bs.forEach((b, j) => {
+      b.tabIndex = j === k ? 0 : -1;
+      if (j === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+
+  function buildPager(en, i, host, words) {
+    const pages = toPages(en.images, !!(words || en.wordmark));
+    const row = document.createElement('div');
+    row.className = 'pages';
+    const pg = { row, pages, at: 0, imgs: [], mark: null };
+    pages.forEach(p => {
+      const el = document.createElement('div');
+      el.className = 'pg ' + p.kind + (p.ims.length > 1 ? ' two' : '') + (p.words && p.ims.length ? ' pic' : '');
+      p.ims.forEach(k => {
+        const im = en.images[k], fig = document.createElement('figure'), img = document.createElement('img');
+        img.draggable = false;
+        // no alt: the caption printed under it is read instead — once, not twice
+        img.alt = im.alt || (im.caption ? '' : 'Image ' + (k + 1) + ' of ' + en.images.length);
+        // the box has the picture's shape before it arrives (the phone sizes by it)
+        if (im.ratio) img.style.aspectRatio = im.ratio[0] + ' / ' + im.ratio[1];
+        // A MOUSE has no swipe: a click turns the page, the left third back
+        img.addEventListener('click', ev => {
+          const r = row.getBoundingClientRect();
+          goPage(i, pg.at + (ev.clientX - r.left < r.width / 3 ? -1 : 1));
+        });
+        fig.appendChild(img);
+        if (im.caption) {
+          const c = document.createElement('figcaption');
+          c.textContent = im.caption;
+          fig.appendChild(c);
+        }
+        el.appendChild(fig);
+        pg.imgs[k] = { img, im, kind: p.kind, step: 0 };
+      });
+      if (p.words) {
+        const c = document.createElement('div');
+        c.className = 'words-col';
+        c.innerHTML = words;
+        el.appendChild(c);
+      }
+      row.appendChild(el);
+      p.el = el;
+    });
+    host.appendChild(row);
+    const dots = document.createElement('div');
+    dots.className = 'dots';
+    host.appendChild(dots);
+    pg.mark = makeDots(dots, pages.length, k => goPage(i, k), k => 'Page ' + (k + 1) + ' of ' + pages.length);
+    pg.mark(0);
+    // WHERE THE SCROLL IS, IS THE PAGE. A swipe, a trackpad, a dot and a key
+    // all move this one scroller, and this is the only place that says which
+    // page is up.
+    row.addEventListener('scroll', () => {
+      if (i !== winActive || !row.clientWidth) return;
+      const k = Math.min(pages.length - 1, Math.max(0, Math.round(row.scrollLeft / pageStep(pg))));
+      if (k === pg.at) return;
+      pg.at = k;
+      pg.mark(k);
+      syncRoute(true);           // pages are SIBLINGS: replace, never push, so
+                                 // Back leaves the project in one press
+    }, { passive: true });
+    return pg;
+  }
+  // one page and the gap after it, read off the layout so CSS stays the source
+  const pageStep = pg => pg.pages.length > 1 ? pg.pages[1].el.offsetLeft - pg.pages[0].el.offsetLeft : 1;
+
+  function goPage(i, k, instant) {
+    const pg = winEntries[i] && winEntries[i].pager;
+    if (!pg) return;
+    k = Math.min(pg.pages.length - 1, Math.max(0, k));
+    pg.row.scrollTo({ left: k * pageStep(pg), behavior: instant || reduceMotion ? 'instant' : 'smooth' });
+    if (instant) { pg.at = k; pg.mark(k); }
+  }
+
+  // THE WIDTH TO ASK FOR: how wide the picture is DRAWN on its page, not how
+  // wide the page is. Works for a project that is not on screen, because every
+  // page is the size of the window. Portrait never crops (see the CSS).
+  function pageW(kind, r) {
+    const cs = getComputedStyle(winEl), box = winEl.getBoundingClientRect();
+    const W = box.width - parseFloat(cs.paddingLeft) * 2, H = box.height - parseFloat(cs.paddingTop) * 2 - 70;
+    if (landscapeMQ.matches === false) return W;
+    const w = kind === 'words' ? W * 0.64 : kind === 'half' ? W / 2 : W;
+    if (!r) return w;
+    const byH = H * r[0] / r[1];
+    return kind === 'full' ? Math.max(w, byH) : Math.min(w, byH);
+  }
+  function pageURL(p) {                        // never goes down a rung: see fitThumbs()
+    p.step = Math.max(p.step, stepFor(pageW(p.kind, p.im.ratio)));
+    return sized(p.im.src, p.step);
+  }
+  const showPic = p => { const u = pageURL(p); if (p.img.getAttribute('src') !== u) p.img.src = u; return warm(u); };
+  // tier 2: the page that is up, the next, then the rest in order
+  function loadPages(en) {
+    const pg = en && en.pager;
+    if (!pg || pg.loading) return;
+    pg.loading = true;
+    const order = pg.pages.map((_, k) => k).sort((a, b) => Math.abs(a - pg.at) - Math.abs(b - pg.at) || b - a);
+    const next = () => { const k = order.shift(); if (k !== undefined) Promise.all(pg.pages[k].ims.map(n => showPic(pg.imgs[n]))).then(next); };
+    next(); next();
+  }
+  // a resize moved every page: same page, and a sharper picture if it grew
+  function refitPages(en) {
+    const pg = en && en.pager;
+    if (!pg) return;
+    goPage(winActive, pg.at, true);
+    pg.imgs.forEach(p => { if (p.img.hasAttribute('src')) showPic(p); });
+  }
+
+  // LEFT AND RIGHT TURN THE PAGE, or move an opened Collection picture, from
+  // anywhere but the two places that already use those keys: the icon row and
+  // a form field.
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || winTarget() === null || field) return;
+    if (ev.target.closest && ev.target.closest('#nl-keys, input, textarea')) return;
+    const en = winEntries[winActive], d = ev.key === 'ArrowRight' ? 1 : -1;
+    if (en.pager) { ev.preventDefault(); goPage(winActive, en.pager.at + d); focusDot(en.el, en.pager.at + d); }
+    else if (xTarget === 1) {
+      ev.preventDefault();
+      const n = en.images.length, k = (expIdx + d + n) % n;
+      setExpandIndex(k); focusDot(expDots, k);
+    }
+  });
+  // the keyboard stays with the dot it is on
+  function focusDot(host, k) {
+    const bs = host.querySelectorAll('.dots button, :scope > button');
+    if (bs[k] && host.contains(document.activeElement)) { bs[k].tabIndex = 0; bs[k].focus({ preventScroll: true }); }
+  }
+
   const winEntries = LIST.map((en, i) => {
     const d = document.createElement('div');
     if (i !== 0) d.style.display = 'none';
@@ -4434,12 +4389,20 @@ void main() {
     // part with nothing in it is simply not there.
     const lines = en.lines || [];
     const blurb = paras(en.blurb).filter(Boolean).join('<br><br>');
-    d.innerHTML = `<h2 class="hd">${en.groupTitle || en.hd}</h2>`
-      + (lines.length ? `<div class="facts">${lines.join('<br>')}</div>` : '')
+    const head  = `<h2 class="hd">${en.groupTitle || en.hd}</h2>`;
+    const words = (lines.length ? `<div class="facts">${lines.join('<br>')}</div>` : '')
       + (blurb ? `<div class="body">${blurb}</div>` : '');
-    winTxt.appendChild(d);
-    let car = null, thumbs = null;
-    if (en.images && en.images.length) {
+    let car = null, thumbs = null, pager = null;
+    if (en.layout === 'standard') {
+      d.className = 'pager';
+      d.innerHTML = head;
+      pager = buildPager(en, i, d, words);
+      pagesHost.appendChild(d);
+    } else {
+      d.innerHTML = head + words;
+      winTxt.appendChild(d);
+    }
+    if (en.layout === 'grid') {
       car = document.createElement('div');
       car.className = 'car';
       if (i !== 0) car.style.display = 'none';
@@ -4493,7 +4456,7 @@ void main() {
           // TIER 3: the full-size picture starts on the way DOWN. The tap
           // commits on the way up, and that gap is the head start. A swipe
           // that begins here spends one picture it may not open — on purpose.
-          ph.addEventListener('pointerdown', () => warm(sized(im.src, EXPAND_W)));
+          ph.addEventListener('pointerdown', () => warm(expandURL(im)));
           ph.addEventListener('keydown', (ev) => {
             if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); thumbTap(i, k); }
           });
@@ -4502,7 +4465,7 @@ void main() {
         return ph;
       });
     }
-    return { el: d, car, thumbs, images: en.images || null, hd: en.hd,
+    return { el: d, car, thumbs, pager, images: en.images || null, hd: en.hd,
              head: en.groupTitle || en.hd,      // what the heading says
              body: d.querySelector('.body'),
              layout: en.layout || DEFAULT_LAYOUT, crop: !!en.crop,
@@ -4558,7 +4521,9 @@ void main() {
     const url = 'url("' + sized(wm.src, MARK_W) + '")';
     el.style.webkitMaskImage = url;
     el.style.maskImage       = url;
-    (we.el.querySelector('.sibs') || we.el.querySelector('.hd')).after(el);
+    const col = we.el.querySelector('.words-col');
+    if (col) col.prepend(el);
+    else (we.el.querySelector('.sibs') || we.el.querySelector('.hd')).after(el);
   });
 
   // Picking a work from the sibling row. The GRID DOES NOT MOVE — same icon,
@@ -4573,11 +4538,6 @@ void main() {
     syncRoute(false);
   }
 
-  // ONE shared wordmark element whose mask swaps with the entry (the same
-  // pattern as the expanded image — only one entry is ever visible, and there
-  // is no per-entry state to preserve). Non-churn: it hard-cuts with its view.
-  // CSS decides WHETHER it shows (landscape, not expanded, not carless); this
-  // only decides WHICH mark and whether one exists at all.
   // LAYOUT: the window wears `l-<name>`; CSS does the rest. Swapped at the
   // churn midpoint with the entry, so the rearrangement happens inside the
   // invisible cut — never as a visible reflow.
@@ -4588,7 +4548,7 @@ void main() {
   }
 
   // THE READER'S PLACE IN A COLLECTION (UX-4). Opening the copy or a picture
-  // hides the grid, or turns it into the filmstrip, and a scroller that has
+  // hides the grid, and a scroller that has
   // been hidden forgets how far down it was — so closing either one dropped
   // the reader back at the first row of a forty-picture grid. The place is
   // kept on the way in and given back on the way out.
@@ -4636,86 +4596,29 @@ void main() {
     }
   });
 
-  // THE HERO: the open Project's first picture, in both of its places —
-  // #nl-hero in the left column (landscape) and #nl-hero-col under the title
-  // (portrait). CSS shows one of the two. They share ONE URL, also shared
-  // with warmFirstViews() and with the first picture opened, so whichever is
-  // drawn costs one download: the same picture asked for at a different width
-  // is a second download, not a cache hit.
-  // It used to be a slot that held the WORDMARK when there was one and fell
-  // back to this picture when there was not, so a client's logo stood where
-  // its work should have been. The wordmark sits with the facts now.
-  const heroEl    = document.getElementById('nl-hero');
-  const heroColEl = document.getElementById('nl-hero-col');
-  function heroURL(en) {
-    return (en && en.layout === 'standard' && en.images && en.images.length)
-      ? sized(en.images[0].src, HERO_W) : null;
-  }
-  // THE CAPTION of the picture that is up: under it on a phone, at the foot
-  // of the words on a wide screen, where the overview's first picture has
-  // one too (see "THE PICTURE VIEW"). STATIC: shown iff the record has one.
+  // THE CAPTION of a Collection's opened picture. STATIC: shown iff it has one.
   const capEl = document.getElementById('nl-exp-cap');
   function showCap(im) {
     capEl.textContent = (im && im.caption) || '';
     capEl.style.visibility = im && im.caption ? 'visible' : 'hidden';
   }
-  // the wide Project layout keeps its words up while a picture is open
-  const landscapeMQ = matchMedia('(orientation: landscape)');
-  const wordsStay = () => landscapeMQ.matches && winEl.classList.contains('l-standard');
-  function applyHero(en) {
-    const url = heroURL(en);
-    showCap(url && en.images[0]);
-    const r = url && en.images[0].ratio;
-    for (const el of [heroEl, heroColEl]) {
-      if (url) el.src = url; else el.removeAttribute('src');
-      // the box has its shape before the picture arrives (portrait sizes by it)
-      el.style.aspectRatio = r ? r[0] + ' / ' + r[1] : '';
-    }
-    // the phone's copy rides in the open entry, between the title and the
-    // facts — moved, not cloned, so there is only ever one
-    if (url) (en.el.querySelector('.sibs') || en.el.querySelector('.hd')).after(heroColEl);
-    // tier 2: the strip's off-screen thumbs wait for this as well
-    heroLoad = url ? warm(url) : null;
-  }
 
-  /* TIER 1: EVERY PROJECT'S FIRST SCREEN, before anyone taps. Run once the
+  /* TIER 1: EVERY PROJECT'S FIRST PAGE, before anyone taps. Run once the
      page has loaded, so it never competes with the first paint, then a few at
      a time in row order — the order the row is read in — at low priority, so
      a project actually opened mid-way still gets the connection.
 
-     THE THUMB WIDTH IS PREDICTED, because a strip that is not showing has no
-     box to measure. A 'standard' strip is exactly --car-h tall (resize()
-     writes it) and each thumb is that height times its stored ratio, which
-     is the arithmetic CSS does. A wrong guess costs one wasted request, never
-     a wrong picture: fitThumbs() still measures the real box and asks for
-     that, and if the guess matched, the answer is already in memory.
-
-     'grid' entries get only tier 2 — their cell width comes from a column
-     rule that cannot be read off a hidden box.
-
-     The hero in both orientations: since UX-4 the phone draws it too, under
-     the title. A wordmark in every layout, for the same reason.
+     A Collection gets only tier 2 — its cell width comes from a column rule
+     that cannot be read off a hidden box.
 
      Skipped entirely when the visitor has asked their browser to save data. */
   const WARM_AT_ONCE = 4;
   function warmFirstViews() {
     if (navigator.connection && navigator.connection.saveData) return;
-    const carH  = parseFloat(rootEl.style.getPropertyValue('--car-h')) || 0;
-    const reach = winEl.getBoundingClientRect().width;   // a strip is never wider:
-                                     // in landscape it is half this, so a thumb or
-                                     // two too many are warmed, never too few
     const urls  = [];
     winEntries.forEach(en => {
       if (en.wordmark) urls.push(sized(en.wordmark.src, MARK_W));
-      if (!en.images || !en.images.length || en.layout !== 'standard') return;
-      urls.push(heroURL(en));
-      let x = 0;
-      for (const im of en.images) {
-        if (x > reach || !carH || !im.ratio) break;
-        const w = carH * im.ratio[0] / im.ratio[1];
-        urls.push(thumbURL(im, stepFor(w)));
-        x += w;
-      }
+      if (en.pager) en.pager.pages[0].ims.forEach(k => urls.push(pageURL(en.pager.imgs[k])));
     });
     let next = 0;
     const pump = () => { if (next < urls.length) warm(urls[next++], 'low').then(pump); };
@@ -4730,10 +4633,8 @@ void main() {
     prev.el.style.display = 'none';
     if (prev.car) prev.car.style.display = 'none';
     next.el.style.display = '';
-    if (next.car) { next.car.style.display = ''; carHost.style.display = ''; }
-    else carHost.style.display = 'none';        // no strip -> full-height text
+    if (next.car) next.car.style.display = '';
     applyLayout(next);                          // l-<name> restructures the window
-    applyHero(next);                            // the hero hard-cuts with the entry
     setMore(false);                             // every entry opens clamped
     winTxt.scrollTop = 0;                       // each entry opens at its top
     winActive = i;
@@ -4744,8 +4645,9 @@ void main() {
     updateMore();                               // does THIS body overflow?
     // a deep link asked for an image on an entry that was not on screen yet —
     // it is now
-    if (pendingExpand !== null) {
-      const k = pendingExpand; pendingExpand = null;
+    const k = pendingExpand; pendingExpand = null;
+    if (next.pager) { goPage(i, k || 0, true); loadPages(next); }   // a project opens at its first page
+    else if (k !== null) {
       if (next.images && next.images.length && next.expand !== false) {
         expandTo(Math.min(k, next.images.length - 1));
       }
@@ -4753,8 +4655,7 @@ void main() {
   }
   fitThumbs(winEntries[0]);                     // entry 0 is the visible one at boot,
                                                 // so it is the one with a measurable strip
-  applyLayout(winEntries[0]);                   // entry 0 is built visible; seed
-  applyHero(winEntries[0]);                     // its layout class and hero
+  applyLayout(winEntries[0]);                   // entry 0 is built visible
   setMore(false); updateMore();
   // MORE BELOW? (#nl-window-text.below) Asked on every scroll, and whenever
   // the column or an entry in it changes size — a picture arriving above it,
@@ -4772,42 +4673,37 @@ void main() {
   }
 
   // ---------------------------------------------- expanded image (per entry)
-  // The carousel is a miniature of the site: tap a thumb -> its image takes
-  // over the text region (text churns out on the fast clock, hard cut to the
-  // image at the midpoint — images are non-churn material, like the ×). The
-  // strip stays and becomes the filmstrip. Grammar:
-  //   swipe on the image        -> prev / next (wraps)
+  // COLLECTIONS ONLY since the pages: tap a cell and its picture takes the
+  // window. Grammar:
+  //   swipe, arrow keys, a dot  -> prev / next (wraps)
   //   caption                   -> STATIC: shown iff the image has content
-  //   tap the ACTIVE thumb / <- -> collapse (back to the project overview)
-  //   tap another thumb         -> jump
-  //   Escape                    -> pops one level (image, then window)
-  // On a wide screen the Project layout keeps its words up and only the
-  // picture changes (wordsStay(), "THE PICTURE VIEW" in the CSS): no ←, and
-  // tapping the active thumb does nothing.
+  //   <- , Escape               -> collapse (back to the grid)
   // Everything this view shows comes from the entry's image RECORD:
   // src, alt, caption — the same record the thumb was built from.
   const expHd    = document.getElementById('nl-exp-hd');
   const expStage = document.getElementById('nl-exp-stage');
   const expImg   = document.getElementById('nl-exp-img');
+  const expDots  = document.createElement('div');
+  expDots.className = 'dots';
+  winEl.appendChild(expDots);
+  let markExp = () => {};
+  const expandURL = im => sized(im.src, stepFor(pageW('whole', im.ratio)));
   let xMix = 0, xTarget = 0, xDirty = true;
   let expIdx = 0;
 
   function setExpandIndex(k) {
     const en = winEntries[winActive], im = en.images[k];
     expIdx = k;
-    expImg.src = sized(im.src, EXPAND_W);
+    expImg.src = expandURL(im);
     expImg.alt = im.alt || '';   // no alt: the caption printed under it is read instead — once, not twice
-    // the box has the picture's shape before it arrives (portrait sizes by it)
-    expImg.style.aspectRatio = im.ratio ? im.ratio[0] + ' / ' + im.ratio[1] : '';
     showCap(im);
-    en.thumbs.forEach((t, j) => t.classList.toggle('on', j === k));
-    en.thumbs[k].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    markExp(k);
     // TIER 4: one swipe either way (it wraps) is already in hand when it
     // lands. Without this, the picture you swiped away from stays up until
     // the next one arrives.
     const n = en.images.length;
-    warm(sized(en.images[(k + 1) % n].src, EXPAND_W));
-    warm(sized(en.images[(k + n - 1) % n].src, EXPAND_W));
+    warm(expandURL(en.images[(k + 1) % n]));
+    warm(expandURL(en.images[(k + n - 1) % n]));
     // SIBLING move, not a deeper one: replaces the entry rather than adding
     // to it, so ten swipes never bury the way out ten presses deep
     if (xTarget === 1) syncRoute(true);
@@ -4818,23 +4714,16 @@ void main() {
     if (!winEl.classList.contains('more')) keepPlace(winEntries[winActive]);
     // the SAME words as the overview's heading, so the title row holds still
     expHd.textContent = winEntries[winActive].head;
+    const all = winEntries[winActive].images;
+    markExp = makeDots(expDots, all.length, setExpandIndex, j => all[j].caption || 'Image ' + (j + 1) + ' of ' + all.length);
     setExpandIndex(k);
-    winEntries[winActive].car.classList.add('expanded');
-    fitThumbs(winEntries[winActive]);           // l-grid's cells become a filmstrip on
-                                                // expand — a different box, so re-measure
     setMore(false);            // opening an image leaves the text view, so the
                                // read-more state goes with it (and its rule
-                               // stops competing with the filmstrip)
+                               // stops competing with the picture)
     xTarget = 1;
     syncRoute(false);          // going DEEPER: pushes, so back closes the image
   }
-  function collapseExpand() {
-    const en = winEntries[winActive];
-    showCap(en.images && en.images[0]);        // the overview's picture is the first
-    if (en.car) en.car.classList.remove('expanded');
-    en.thumbs && en.thumbs.forEach(t => t.classList.remove('on'));
-    xTarget = 0;
-  }
+  function collapseExpand() { showCap(null); xTarget = 0; }
   function hardResetExpand() {                  // instant — used when content changes
     collapseExpand();
     xMix = 0;
@@ -4842,24 +4731,16 @@ void main() {
     xDirty = true;
   }
   function thumbTap(i, k) {
-    if (i !== winActive) return;                // strip is only visible for the active entry
+    if (i !== winActive) return;
     if (winEntries[i].expand === false) return; // this entry's images don't open
-    if (xTarget === 1) {
-      if (k === expIdx) {                       // tap the coherent thing -> dissolve,
-        if (wordsStay()) return;                // except where that would only put the
-                                                // first picture back under the same words
-        collapseExpand(); syncRoute(false);
-      }
-      else setExpandIndex(k);                   // jump (hard cut)
-    } else expandTo(k);
+    expandTo(k);
   }
   function applyExpand(xe, moving) {
     const on = xe >= 0.5;                       // midpoint hard cut, both directions
     const was = winEl.classList.contains('x');
     winEl.classList.toggle('x', on);            // display swap: text view <-> expand view
     if (was && !on) returnToPlace(winEntries[winActive]);   // the grid is back
-    if (churnOff() || on || wordsStay()) return;   // no churn -> the display swap is the whole move;
-                                                    // words that stay up have nothing to churn
+    if (churnOff() || on) return;               // no churn -> the display swap is the whole move
     churn(winEntries[winActive].spans, Math.max(0, 1 - xe * 2), moving);
   }
 
@@ -4924,7 +4805,8 @@ void main() {
        #                            rest
        #build                       a section
        #build/vessel-series         a project
-       #build/vessel-series/2       an expanded image (1-based, as written)
+       #build/vessel-series/2       its second page, or in a Collection an
+                                    opened picture (1-based, as written)
        #about   #contact            the fixtures
 
      THE RULE: the URL MIRRORS state, it is never a second way of setting it.
@@ -4992,7 +4874,9 @@ void main() {
       const en = subEntry() || sec.entries[selected - SECTION_OFFSET[si]];
       if (!en) return sec.id;
       let s = sec.id + '/' + en.slug;
-      if (xTarget === 1) s += '/' + (expIdx + 1);
+      const pg = winEntries[subEntry() ? subActive : selected].pager;
+      if (pg) { if (pg.at && winActive === winTarget()) s += '/' + (pg.at + 1); }
+      else if (xTarget === 1) s += '/' + (expIdx + 1);
       return s;
     }
     if (activeSection === null) return 'all';   // the default, with an address
@@ -5114,7 +4998,11 @@ void main() {
       const flat = wantSub !== null ? wantSub : (want !== null ? want : -1);
       const en   = flat >= 0 ? winEntries[flat] : null;
       const imgs = en && en.images;
-      if (en && imgs && imgs.length && en.expand !== false && parts[2] !== undefined) {
+      if (en && en.pager) {
+        const k = Math.max(parseInt(parts[2], 10) || 1, 1) - 1;
+        if (winActive === flat) goPage(flat, k, true);
+        else pendingExpand = k;                // on its way in: see below
+      } else if (en && imgs && imgs.length && en.expand !== false && parts[2] !== undefined) {
         const n = parseInt(parts[2], 10);
         const k = Math.min(Math.max(isFinite(n) ? n : 1, 1), imgs.length) - 1;
         // the entry may not be on screen yet: an open->open switch swaps the

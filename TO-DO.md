@@ -42,6 +42,49 @@ These never change and apply at every phase below.
 
 ---
 
+## LEFT TO PUBLISH (running list, started 2026-12-21)
+
+The launch set: the 15 projects in the 2025 PDF, plus Toner and Light Work.
+Harvest's own project comes later. Each one: choose the pictures, name their
+pages, draft the words from the PDF (`NOTES-PDF-HARVEST.md`), show Robert a
+preview, publish on his yes. "Waiting" pictures are saved in the main working
+copy and not committed.
+
+**In the preview, waiting for his yes**
+- [ ] The landing page, the pages and dots, no dark mode
+- [ ] The Calculated Curve
+- [ ] SP Chair. The words say aluminum frame; the parts drawing says 316L stainless
+- [ ] Picnic Table. Its icon is new, drawn from his front view
+
+**Next, pictures waiting**
+- [ ] Karl Lagerfeld: A Line of Beauty (6)
+- [ ] Puma: Forever Better (13)
+- [ ] Light Work (8)
+- [ ] Toner (21)
+
+**Live already, need page choices and words**
+- [ ] Bus Stop (4 pictures)
+- [ ] (Re)Generations, `asia-society` (3)
+- [ ] Book of Hov (1)
+
+**Need pictures from his files**
+- [ ] Canopy
+- [ ] Ring
+- [ ] Vessels
+- [ ] Loveseat
+- [ ] Nike: Vomero (titled COLOSSAL on the site)
+- [ ] Shaping the Future Through Tradition
+- [ ] Scaife Seating Program
+
+**Not in the launch set, pictures waiting:** Picnic Basket (30), Brooklyn
+Children's Museum (6), Lexus ON (6), H&M (5), Maria Nila (3), Peter
+Schoolwerth (1).
+
+**Before the domain moves, his to give:** the contact address, the About text,
+the favicon and the 404 page.
+
+---
+
 ## CURRENT — Shared UX plan: portfolio + Harvest (2026-10-10)
 
 **Requested by Robert:** make the site and Harvest follow one style guide,

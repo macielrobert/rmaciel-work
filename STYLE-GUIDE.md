@@ -3,7 +3,7 @@
 One visual identity, used two ways: the **site** is for reading and looking,
 and **Harvest** is for working. This file says what each piece of the style is
 for and where it goes. **`tools/specimen.html`** shows every piece at actual
-size, in both themes, today's version next to the proposed one. Open it
+size, today's version next to the proposed one. Open it
 served, not as a file (see the comment at its top).
 
 **Status, 2026-10-11: UX-1 done (third draft); UX-2 adopted the editor
@@ -36,8 +36,7 @@ These are the identity. Both the site and Harvest keep them.
 
 - **PP Neue Montreal** is the only typeface, with three real weights: Light 300,
   Book 400 and Bold 700. Any other weight is a smeared fake (`NOTES-CUSTOM-FONT.md`).
-- **Monochrome.** Black and white swap with the device's light or dark
-  setting, plus a few greys. There is no hue anywhere, including for errors.
+- **Monochrome.** Black on white, plus a few greys. No dark mode (2026-12-21). There is no hue anywhere, including for errors.
 - **Fine rules.** Lines are 1px. A 2px line means something specific:
   selection, keyboard focus on a field, or an error.
 - **Left-aligned reading.** Every column of text starts at a left margin. The
@@ -55,14 +54,14 @@ These are the identity. Both the site and Harvest keep them.
 
 ## Colour
 
-| Token | Dark | Light | Use | Contrast (dark / light) |
-|---|---|---|---|---|
-| `--bg` | `#000` | `#fff` | background | — |
-| `--ink` | `#fff` | `#000` | text, anything active or chosen | 21:1 |
-| `--text-2` **LIVE** | `rgb(117,117,126)` | same | readable secondary text: labels, details, captions, resting controls, the footer, the copyright | 4.60 / 4.56 |
-| `--edge` **LIVE** | `rgb(143,143,153)` | same | lines that show where a control is: field underlines, button outlines. Never text | 6.56 / 3.20 |
-| `--rule` **LIVE** | `rgba(143,143,153,.5)` | same | decoration only: the seam, dividers, hairlines between list items | 2.29 / 1.68 |
-| `--accent-rgb` | `143,143,153` | same | the one place that grey's number is written: `--edge` is it at full strength, `--rule` at half, and the icon row's shader draws it at 0.9. No text uses it | — |
+| Token | Value | Use | Contrast on white |
+|---|---|---|---|
+| `--bg` | `#fff` | background | — |
+| `--ink` | `#000` | text, anything active or chosen | 21:1 |
+| `--text-2` **LIVE** | `rgb(117,117,126)` | readable secondary text: labels, details, captions, resting controls, the footer, the copyright | 4.56 |
+| `--edge` **LIVE** | `rgb(143,143,153)` | lines that show where a control is: field underlines, button outlines. Never text | 3.20 |
+| `--rule` **LIVE** | `rgba(143,143,153,.5)` | decoration only: the seam, dividers, hairlines between list items | 1.68 |
+| `--accent-rgb` | `143,143,153` | the one place that grey's number is written: `--edge` is it at full strength, `--rule` at half, and the icon row's shader draws it at 0.9. No text uses it | — |
 
 **Why the grey changed.** Until 2026-10-10 one grey, `--accent`, was used for
 every secondary word. It was chosen to "sit legibly on both fields", but measured it
@@ -277,12 +276,10 @@ The rules behind the table:
 **The site:** settled. The icon row and footer are at the bottom, the window
 above, and every text column starts at the left margin (`AGENTS.md`, Layout).
 Inside the window (UX-4): **title, then facts, then description**, in that
-order in every layout. A Project's pictures have one place, the stage — the
-left column on a wide screen, under the title on a phone — and an opened
-picture is drawn exactly where the first one was. Pictures, like text, start
-at the left edge of their column. On a wide screen a Project's caption sits
-at the foot of the words, level with the strip, as `↖ caption` in the text
-grey: the arrow points at the picture it describes (2026-10-12).
+order in every layout. A Project is a run of pages with dots under them
+(2026-12-21); its words sit beside one picture, and a caption sits under its
+own picture in the text grey. The landing page is his name and the zigzag
+arrow, bottom left, bold, as large as the width allows.
 
 **Harvest:** each kind of control has one home. This is the plan's table;
 **LIVE** since UX-2:
