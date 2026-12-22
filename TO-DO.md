@@ -50,35 +50,34 @@ pages, draft the words from the PDF (`NOTES-PDF-HARVEST.md`), show Robert a
 preview, publish on his yes. "Waiting" pictures are saved in the main working
 copy and not committed.
 
-**In the preview, waiting for his yes**
+**In the preview, waiting for his yes** (draft PR #67; filled in broad strokes
+2026-12-21, styling and tuning come after)
 - [ ] The landing page, the pages and dots, no dark mode
-- [ ] The Calculated Curve
-- [ ] SP Chair. The words say aluminum frame; the parts drawing says 316L stainless
-- [ ] Picnic Table. Its icon is new, drawn from his front view
+- [ ] Build: Karl Lagerfeld, The Calculated Curve, Alpha's Bet Is Not Over Yet,
+      (Re)Generations, Book of Hov, Nature's Engineers Makerspace, Scaife
+      Seating, Gay Harlem Renaissance, H&M, Hall of Human Origins, Shaping the
+      Future Through Tradition, James Casebere, Lexus ON/, Light Work, Maria
+      Nila, Nike, Peter Schoolwerth, Puma, State Street, VCA
+- [ ] Design: Bus Stop, Canopy, Ping Pong Pergola, Loveseat, Picnic Basket,
+      Picnic Table, Ring, SP Chair, Spaces, Drafting Sketches
+- [ ] Art: Daily Shapes, Drawings, Misc, Movement, NOISE, Posters, Prompt,
+      Prototype, Riso, Sketchbook, Surfaces, Toner, Vessels, West of the Sierras
+- [ ] About, in the words from his Squarespace site
 
-**Next, pictures waiting**
-- [ ] Karl Lagerfeld: A Line of Beauty (6)
-- [ ] Puma: Forever Better (13)
-- [ ] Light Work (8)
-- [ ] Toner (21)
+**Puma:** the photos come from folders named "not approved by client to use".
+Robert said to use them anyway (2026-12-21).
 
-**Live already, need page choices and words**
-- [ ] Bus Stop (4 pictures)
-- [ ] (Re)Generations, `asia-society` (3)
-- [ ] Book of Hov (1)
+**Hidden, still empty:** Hermes (no pictures in the studio folder) and the
+second Vessels entry under Design.
 
-**Need pictures from his files**
-- [ ] Canopy
-- [ ] Ring
-- [ ] Vessels
-- [ ] Loveseat
-- [ ] Nike: Vomero (titled COLOSSAL on the site)
-- [ ] Shaping the Future Through Tradition
-- [ ] Scaife Seating Program
-
-**Not in the launch set, pictures waiting:** Picnic Basket (30), Brooklyn
-Children's Museum (6), Lexus ON (6), H&M (5), Maria Nila (3), Peter
-Schoolwerth (1).
+**Gaps he can fill**
+- SP Chair: the words say aluminum frame, the parts drawing says 316L stainless
+- Words: Gay Harlem Renaissance, Hall of Human Origins, James Casebere, H&M,
+  Peter Schoolwerth, State Street, VCA and Ping Pong Pergola have credits only,
+  and some credits were read off folder names
+- Icons: any project showing a plain letter
+- Larger originals: Scaife (two are under 820px), Alpha's Bet (two are 568px),
+  VCA, Puma (1280px)
 
 **Before the domain moves, his to give:** the contact address, the About text,
 the favicon and the 404 page.
