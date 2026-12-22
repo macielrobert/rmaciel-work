@@ -42,6 +42,48 @@ These never change and apply at every phase below.
 
 ---
 
+## LEFT TO PUBLISH (running list, started 2026-12-21)
+
+The launch set: the 15 projects in the 2025 PDF, plus Toner and Light Work.
+Harvest's own project comes later. Each one: choose the pictures, name their
+pages, draft the words from the PDF (`NOTES-PDF-HARVEST.md`), show Robert a
+preview, publish on his yes. "Waiting" pictures are saved in the main working
+copy and not committed.
+
+**In the preview, waiting for his yes** (draft PR #67; filled in broad strokes
+2026-12-21, styling and tuning come after)
+- [ ] The landing page, the pages and dots, no dark mode
+- [ ] Build: Karl Lagerfeld, The Calculated Curve, Alpha's Bet Is Not Over Yet,
+      (Re)Generations, Book of Hov, Nature's Engineers Makerspace, Scaife
+      Seating, Gay Harlem Renaissance, H&M, Hall of Human Origins, Shaping the
+      Future Through Tradition, James Casebere, Lexus ON/, Light Work, Maria
+      Nila, Nike, Peter Schoolwerth, Puma, State Street, VCA
+- [ ] Design: Bus Stop, Canopy, Ping Pong Pergola, Loveseat, Picnic Basket,
+      Picnic Table, Ring, SP Chair, Spaces, Drafting Sketches
+- [ ] Art: Daily Shapes, Drawings, Misc, Movement, NOISE, Posters, Prompt,
+      Prototype, Riso, Sketchbook, Surfaces, Toner, Vessels, West of the Sierras
+- [ ] About, in the words from his Squarespace site
+
+**Puma:** the photos come from folders named "not approved by client to use".
+Robert said to use them anyway (2026-12-21).
+
+**Hidden, still empty:** Hermes (no pictures in the studio folder) and the
+second Vessels entry under Design.
+
+**Gaps he can fill**
+- SP Chair: the words say aluminum frame, the parts drawing says 316L stainless
+- Words: Gay Harlem Renaissance, Hall of Human Origins, James Casebere, H&M,
+  Peter Schoolwerth, State Street, VCA and Ping Pong Pergola have credits only,
+  and some credits were read off folder names
+- Icons: any project showing a plain letter
+- Larger originals: Scaife (two are under 820px), Alpha's Bet (two are 568px),
+  VCA, Puma (1280px)
+
+**Before the domain moves, his to give:** the contact address, the About text,
+the favicon and the 404 page.
+
+---
+
 ## CURRENT — Shared UX plan: portfolio + Harvest (2026-10-10)
 
 **Requested by Robert:** make the site and Harvest follow one style guide,
