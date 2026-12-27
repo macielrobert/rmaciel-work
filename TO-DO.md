@@ -57,7 +57,7 @@ copy and not committed.
       (Re)Generations, Book of Hov, Nature's Engineers Makerspace, Scaife
       Seating, Gay Harlem Renaissance, H&M, Hermes, Hall of Human Origins, Shaping the
       Future Through Tradition, James Casebere, Lexus ON/, Light Work, Maria
-      Nila, Nike, Pieter Schoolwerth, Puma, State Street, VCA
+      Nila, Nike, Pieter Schoolwerth, Puma, State Street, VCA, Freedom of Speech
 - [ ] Design: Bus Stop, Canopy, Ping Pong Pergola, Loveseat, Picnic Basket,
       Picnic Table, Ring, SP Chair, Spaces, Vessels, Drafting Sketches, Objects,
       Graphics
@@ -81,6 +81,15 @@ pictures moved to Objects. The 2020 drawings went into Misc. Left out by him:
 the side table, fluted tiles, Type Loop, hex seat. Undecided: the 2020 lounge
 chair, which he did not recognise from the name.
 
+**From his saved Instagram posts** (Robert, 2026-12-26: "I need to use" them):
+12 posts by TwoSeven, Darren S. Higgins, New Project and Tei Carpenter. None
+were posted by Blamo, Carnegie or AMNH themselves. H&M used the full-size
+originals in his studio folder; the rest are Instagram's copies. New page: Freedom of
+Speech (Sho Shibuya). Left out: a Dior window that was a stray advert, the
+Flight Into Egypt poster and a Kara Walker drawing, and three workshop photos
+from June 2024 that name no project (an arched panel, a shelving wall, a steel
+ring).
+
 **Video, once Cloudflare is set up:** the reel on his Squarespace site, and
 other videos he will name.
 
@@ -92,7 +101,13 @@ Work logo and sponsor strip, and collages of pictures already used.
 **Gaps he can fill**
 - SP Chair: the words say aluminum frame, the parts drawing says 316L stainless
 - H&M: the page says Times Square and SoHo (Robert, 2026-12-26). Most of its
-  photos come from a folder named "5th AVENUE STORE"
+  photos come from a folder named "5th AVENUE STORE", and New Project's own
+  caption says Nolita (Broome Street pop-up), Broadway SoHo and 5th Avenue
+- Freedom of Speech: his role, and what was made besides the hinged frames
+- (Re)Generations: his folder has eight professional photos marked
+  "© Bruce M. White". Not used until he says he has permission
+- Photographers to clear before launch: Maria Prieto (VCA), Darren S. Higgins
+  (Hermes), Brooklyn Children's Museum
 - Hermes: his role and the locations. "Production: TwoSeven" is read off the
   folder the project sits in
 - Words: Gay Harlem Renaissance, State Street and Ping Pong Pergola have credits
@@ -106,7 +121,8 @@ Work logo and sponsor strip, and collages of pictures already used.
 - Graphics: no dates on the page. Robert: his own sketches, no clients
 - Icons: any project showing a plain letter
 - Larger originals: Scaife (two are under 820px), Alpha's Bet (two are 568px),
-  VCA, Puma (1280px)
+  VCA (two are 722px), Puma (1280px), and the Instagram copies in Alpha's Bet
+  (568px), Scaife (619px) and Nature's Engineers (566px)
 
 **Before the domain moves, his to give:** the contact address, the About text,
 the favicon and the 404 page.
