@@ -68,7 +68,8 @@ copy and not committed.
 Robert said to use them anyway (2026-12-21).
 
 **From his Photos library** (2026-12-26, he gave access): Hermes, Karl Lagerfeld,
-Prototype, Lexus ON/ and Light Work. Robert said to include Hermes, knowing the
+Prototype, Lexus ON/, Light Work, Puma, Riso, Drawings and Drafting Sketches.
+Robert said to include Hermes, knowing the
 repository is public. The H&M album is a 2022 job, not the 2024 one; unused.
 
 **Only existing drafts get filled** (Robert, 2026-12-26): add no new projects.
@@ -85,7 +86,8 @@ Work logo and sponsor strip, and collages of pictures already used.
 - Words: Gay Harlem Renaissance, State Street and Ping Pong Pergola have credits
   only. The other Build credits come from his 2026 appendix
 - Dates read off file dates, not off anything he wrote: Sketchbook, Drafting
-  Sketches, Misc, Prompt, Riso, Ping Pong Pergola
+  Sketches, Misc, Prompt, Ping Pong Pergola. Riso is 2018: the prints were
+  photographed that November
 - Icons: any project showing a plain letter
 - Larger originals: Scaife (two are under 820px), Alpha's Bet (two are 568px),
   VCA, Puma (1280px)
