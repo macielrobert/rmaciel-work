@@ -103,7 +103,7 @@ Work logo and sponsor strip, and collages of pictures already used.
 - Surfaces: some of the added paintings may not be acrylic on panel
 - Vessels (Design): how to credit his collaborator on the bowls. The page says
   only "a collaboration" until he decides
-- Graphics: no dates or clients on the page
+- Graphics: no dates on the page. Robert: his own sketches, no clients
 - Icons: any project showing a plain letter
 - Larger originals: Scaife (two are under 820px), Alpha's Bet (two are 568px),
   VCA, Puma (1280px)
