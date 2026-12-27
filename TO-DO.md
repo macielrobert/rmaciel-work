@@ -59,9 +59,11 @@ copy and not committed.
       Future Through Tradition, James Casebere, Lexus ON/, Light Work, Maria
       Nila, Nike, Pieter Schoolwerth, Puma, State Street, VCA
 - [ ] Design: Bus Stop, Canopy, Ping Pong Pergola, Loveseat, Picnic Basket,
-      Picnic Table, Ring, SP Chair, Spaces, Vessels, Drafting Sketches
+      Picnic Table, Ring, SP Chair, Spaces, Vessels, Drafting Sketches, Objects,
+      Graphics
 - [ ] Art: Daily Shapes, Drawings, Misc, Movement, NOISE, Posters, Prompt,
-      Prototype, Riso, Sketchbook, Surfaces, Toner, Vessels, West of the Sierras
+      Prototype, Riso, Sketchbook, Surfaces, Toner, Vessels, West of the Sierras,
+      Characters, On Film
 - [ ] About, in the words from his Squarespace site
 
 **Puma:** the photos come from folders named "not approved by client to use".
@@ -73,7 +75,16 @@ Sketches, Surfaces, Movement, NOISE, Ping Pong Pergola, Bus Stop, SP Chair,
 Spaces, Loveseat, both Vessels and West of the Sierras. Robert said to include Hermes, knowing the
 repository is public. The H&M album is a 2022 job, not the 2024 one; unused.
 
-**Only existing drafts get filled** (Robert, 2026-12-26): add no new projects.
+**New projects he approved** (Robert, 2026-12-26): Objects, Characters, On Film,
+Graphics. Design's Vessels became the wedding bowls, and its Picnic Basket
+pictures moved to Objects. The 2020 drawings went into Misc. Left out by him:
+the side table, fluted tiles, Type Loop, hex seat. Undecided: the 2020 lounge
+chair, which he did not recognise from the name.
+
+**Video, once Cloudflare is set up:** the reel on his Squarespace site, and
+other videos he will name.
+
+**Otherwise only existing drafts get filled** (Robert, 2026-12-26).
 Every picture on the Squarespace site was compared with the preview that day.
 Left out on purpose: the Picnic Basket thesis's pages of plain text, the Light
 Work logo and sponsor strip, and collages of pictures already used.
@@ -90,12 +101,9 @@ Work logo and sponsor strip, and collages of pictures already used.
   Sketches, Misc, Prompt, Ping Pong Pergola. Riso, Movement and
   NOISE are dated by his Photos library
 - Surfaces: some of the added paintings may not be acrylic on panel
-
-**New projects suggested, none started** (2026-12-26, from Photos albums with
-almost nothing on the site; each waits for his yes): Bowls (Clay), Side Table
-(Box), Objects (Renders, Cups), Cut Paper (2020 / quarantine work), Characters,
-On Film (film photos). Weaker: Tiles, a 2020 lounge chair, Hex Seat, the 2022
-H&M job. Type Loop would suit Movement better than a page of its own
+- Vessels (Design): how to credit his collaborator on the bowls. The page says
+  only "a collaboration" until he decides
+- Graphics: no dates or clients on the page
 - Icons: any project showing a plain letter
 - Larger originals: Scaife (two are under 820px), Alpha's Bet (two are 568px),
   VCA, Puma (1280px)
