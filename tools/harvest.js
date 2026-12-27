@@ -1888,6 +1888,9 @@ async function turn(src, deg) {
    project's fields were already saved. The save asks again, for anything
    changed since. `missing` (works without alt text) no longer stops it
    (Robert, 2026-10-11): Save says which they are, and saves. */
+// The ANIM flag sits in the header, right after the size.
+const animatedWebp = f => { const b = Buffer.alloc(64), d = fs.openSync(f); try { fs.readSync(d, b); } finally { fs.closeSync(d); } return b.toString('latin1', 8, 12) === 'WEBP' && b.includes('ANIM'); };
+
 async function worksCheck(slug) {
   const o = state.organize?.[slug];
   if (!o) throw new Error('Open the project in Edit first.');
@@ -1895,11 +1898,11 @@ async function worksCheck(slug) {
   const keep = o.stacks.filter(t => !t.removed && byKey.has(t.keeper));
   const n = (t) => o.stacks.indexOf(t) + 1;
   const missing = keep.filter(t => !String(t.alt || '').trim() || !realName(t.alt.trim()));
-  // turn() goes through sips, which writes one frame of a GIF: refused here,
-  // before anything is copied, rather than flattening the animation
-  const isGif = (m) => { const p = String(m.path || m.src); return /\.gif$/i.test(isRemote(p) ? p.split(/[?#]/)[0] : p); };
-  const turnedGif = keep.find(t => t.rotate && isGif(byKey.get(t.keeper)));
-  const problem = turnedGif ? `Work ${n(turnedGif)} is a GIF, and turning one would keep a single frame. Turn it back, or turn the GIF itself before adding it.` : null;
+  // turn() goes through sips, which writes one frame of an animation: refused
+  // here, before anything is copied, rather than flattening it
+  const moves = (m) => { const p = String(m.path || m.src); return /\.gif$/i.test(isRemote(p) ? p.split(/[?#]/)[0] : p) || animatedWebp(m.file); };
+  const turned = keep.find(t => t.rotate && moves(byKey.get(t.keeper)));
+  const problem = turned ? `Work ${n(turned)} is an animation, and turning one would keep a single frame. Turn it back, or turn the original before adding it.` : null;
   const file = path.join(PROJECTS, slug + '.mdoc');
   const { data, body } = readMdoc(file);
   const keptSite = new Set(keep.map(t => byKey.get(t.keeper)).filter(m => m.kind === 'site').map(m => m.src));

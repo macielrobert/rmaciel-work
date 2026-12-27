@@ -598,7 +598,7 @@
     #nl-window .pg.words.pic::-webkit-scrollbar { display: none; }
     #nl-window .pg.words.pic figure { margin-bottom: 20px; }
     #nl-window .pg.words.pic img { height: auto; max-height: 60vh; }
-    #nl-window .pg.words .words-col { overflow: visible; }
+    #nl-window .pg.words.pic .words-col { overflow: visible; }
     #nl-window .pg.half.two { grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr); gap: 12px; }
     #nl-window .pg.half.two figure { grid-row: auto; display: flex; }
     #nl-window .pg.full img { object-fit: contain; }
@@ -782,7 +782,7 @@
      last visible line fades: the faded edge is this site's scroll
      affordance, as on the icon row. Gone at the end of the scroll; never
      there when the copy fits. edgeFade() sets it. */
-  #nl-window-text.below {
+  #nl-window-text.below, #nl-window .pg.below, #nl-window .words-col.below {
     -webkit-mask-image: linear-gradient(#000 calc(100% - 1.7em), transparent);
             mask-image: linear-gradient(#000 calc(100% - 1.7em), transparent);
   }
@@ -4257,7 +4257,7 @@ void main() {
     const pages = toPages(en.images, !!(words || en.wordmark));
     const row = document.createElement('div');
     row.className = 'pages';
-    const pg = { row, pages, at: 0, imgs: [], mark: null };
+    const pg = { row, pages, at: 0, to: null, imgs: [], mark: null };
     pages.forEach(p => {
       const el = document.createElement('div');
       el.className = 'pg ' + p.kind + (p.ims.length > 1 ? ' two' : '') + (p.words && p.ims.length ? ' pic' : '');
@@ -4271,7 +4271,7 @@ void main() {
         // A MOUSE has no swipe: a click turns the page, the left third back
         img.addEventListener('click', ev => {
           const r = row.getBoundingClientRect();
-          goPage(i, pg.at + (ev.clientX - r.left < r.width / 3 ? -1 : 1));
+          turnPage(i, ev.clientX - r.left < r.width / 3 ? -1 : 1);
         });
         fig.appendChild(img);
         if (im.caption) {
@@ -4303,12 +4303,15 @@ void main() {
     row.addEventListener('scroll', () => {
       if (i !== winActive || !row.clientWidth) return;
       const k = Math.min(pages.length - 1, Math.max(0, Math.round(row.scrollLeft / pageStep(pg))));
+      if (k === pg.to) pg.to = null;            // arrived
       if (k === pg.at) return;
       pg.at = k;
       pg.mark(k);
       syncRoute(true);           // pages are SIBLINGS: replace, never push, so
                                  // Back leaves the project in one press
     }, { passive: true });
+    // a hand on the scroller calls off the page it was heading for
+    for (const e of ['wheel', 'touchmove']) row.addEventListener(e, () => { pg.to = null; }, { passive: true });
     return pg;
   }
   // one page and the gap after it, read off the layout so CSS stays the source
@@ -4319,7 +4322,14 @@ void main() {
     if (!pg) return;
     k = Math.min(pg.pages.length - 1, Math.max(0, k));
     pg.row.scrollTo({ left: k * pageStep(pg), behavior: instant || reduceMotion ? 'instant' : 'smooth' });
+    pg.to = instant ? null : k;
     if (instant) { pg.at = k; pg.mark(k); }
+  }
+  // One page on from where it is HEADING: counted from the page on screen, a
+  // second press during the slide asked for the same page again.
+  function turnPage(i, d) {
+    const pg = winEntries[i].pager;
+    goPage(i, (pg.to === null ? pg.at : pg.to) + d);
   }
 
   // THE WIDTH TO ASK FOR: how wide the picture is DRAWN on its page, not how
@@ -4364,7 +4374,7 @@ void main() {
     if (ev.metaKey || ev.ctrlKey || ev.altKey || winTarget() === null || field) return;
     if (ev.target.closest && ev.target.closest('#nl-keys, input, textarea')) return;
     const en = winEntries[winActive], d = ev.key === 'ArrowRight' ? 1 : -1;
-    if (en.pager) { ev.preventDefault(); goPage(winActive, en.pager.at + d); focusDot(en.el, en.pager.at + d); }
+    if (en.pager) { ev.preventDefault(); turnPage(winActive, d); focusDot(en.el, en.pager.to); }
     else if (xTarget === 1) {
       ev.preventDefault();
       const n = en.images.length, k = (expIdx + d + n) % n;
@@ -4662,13 +4672,13 @@ void main() {
   // a rotation, an entry swap, fonts — which one ResizeObserver hears without
   // a call from each of those places. Without one, no fade: the copy is cut
   // as it always was, and still scrolls.
-  function edgeFade() {
-    winTxt.classList.toggle('below', winTxt.scrollTop + winTxt.clientHeight < winTxt.scrollHeight - 2);
-  }
-  winTxt.addEventListener('scroll', edgeFade, { passive: true });
+  // A project's words scroll in their own column, or on a phone with the page.
+  const edgeFade = el => el.classList.toggle('below', el.scrollTop + el.clientHeight < el.scrollHeight - 2);
+  const scrollers = [winTxt, ...pagesHost.querySelectorAll('.pg.words, .words-col')];
+  for (const el of scrollers) el.addEventListener('scroll', () => edgeFade(el), { passive: true });
   if (typeof ResizeObserver === 'function') {
-    const ro = new ResizeObserver(edgeFade);
-    ro.observe(winTxt);
+    const ro = new ResizeObserver(() => scrollers.forEach(edgeFade));
+    for (const el of scrollers) ro.observe(el);
     for (const en of winEntries) ro.observe(en.el);
   }
 

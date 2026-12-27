@@ -17,4 +17,12 @@ same(run(['half', 'half', 'half'], false), 'half0+1 half2');            // halve
 same(run(['half', 'full', 'half'], false), 'half0 full1 half2');        // only neighbours pair
 same(run([undefined], false), 'whole0');                                // no words: no words page
 same(run(['sideways'], false), 'whole0');                               // an unknown name is a whole picture
+
+// quick presses each count, though the page on screen has not changed yet
+const nav = src.match(/  function goPage[\s\S]*?\n  }\n/)[0] + src.match(/  function turnPage[\s\S]*?\n  }\n/)[0];
+const pg = { pages: Array(4), at: 0, to: null, row: { scrollTo() {} }, mark() {} };
+const turn = new Function('winEntries', 'pageStep', 'reduceMotion', nav + 'return turnPage')([{ pager: pg }], () => 1, false);
+turn(0, 1); turn(0, 1); same(pg.to, 2);
+turn(0, 1); turn(0, 1); same(pg.to, 3);                                 // and stop at the last
+pg.to = null; pg.at = 1; turn(0, -1); same(pg.to, 0);                   // a swipe since: from where it is
 console.log('PASS  pages');

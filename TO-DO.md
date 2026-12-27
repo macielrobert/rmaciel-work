@@ -57,9 +57,9 @@ copy and not committed.
       (Re)Generations, Book of Hov, Nature's Engineers Makerspace, Scaife
       Seating, Gay Harlem Renaissance, H&M, Hall of Human Origins, Shaping the
       Future Through Tradition, James Casebere, Lexus ON/, Light Work, Maria
-      Nila, Nike, Peter Schoolwerth, Puma, State Street, VCA
+      Nila, Nike, Pieter Schoolwerth, Puma, State Street, VCA
 - [ ] Design: Bus Stop, Canopy, Ping Pong Pergola, Loveseat, Picnic Basket,
-      Picnic Table, Ring, SP Chair, Spaces, Drafting Sketches
+      Picnic Table, Ring, SP Chair, Spaces, Vessels, Drafting Sketches
 - [ ] Art: Daily Shapes, Drawings, Misc, Movement, NOISE, Posters, Prompt,
       Prototype, Riso, Sketchbook, Surfaces, Toner, Vessels, West of the Sierras
 - [ ] About, in the words from his Squarespace site
@@ -67,14 +67,21 @@ copy and not committed.
 **Puma:** the photos come from folders named "not approved by client to use".
 Robert said to use them anyway (2026-12-21).
 
-**Hidden, still empty:** Hermes (no pictures in the studio folder) and the
-second Vessels entry under Design.
+**Hidden, still empty:** Hermes (no pictures in the studio folder).
+
+**Only existing drafts get filled** (Robert, 2026-12-26): add no new projects.
+Every picture on the Squarespace site was compared with the preview that day.
+Left out on purpose: the Picnic Basket thesis's pages of plain text, the Light
+Work logo and sponsor strip, and collages of pictures already used.
 
 **Gaps he can fill**
 - SP Chair: the words say aluminum frame, the parts drawing says 316L stainless
-- Words: Gay Harlem Renaissance, Hall of Human Origins, James Casebere, H&M,
-  Peter Schoolwerth, State Street, VCA and Ping Pong Pergola have credits only,
-  and some credits were read off folder names
+- H&M: his 2026 appendix says Times Square and SoHo, the photo folder says 5th
+  Avenue; the site says 5th Avenue and SoHo
+- Words: Gay Harlem Renaissance, State Street and Ping Pong Pergola have credits
+  only. The other Build credits come from his 2026 appendix
+- Dates read off file dates, not off anything he wrote: Sketchbook, Drafting
+  Sketches, Misc, Prompt, Riso, Ping Pong Pergola
 - Icons: any project showing a plain letter
 - Larger originals: Scaife (two are under 820px), Alpha's Bet (two are 568px),
   VCA, Puma (1280px)
