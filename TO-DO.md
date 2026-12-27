@@ -69,8 +69,8 @@ Robert said to use them anyway (2026-12-21).
 
 **From his Photos library** (2026-12-26, he gave access): Hermes, Karl Lagerfeld,
 Prototype, Lexus ON/, Light Work, Puma, Riso, Drawings, Drafting
-Sketches, Surfaces, Movement, NOISE, Ping Pong Pergola, Bus Stop, SP Chair and
-Spaces. Robert said to include Hermes, knowing the
+Sketches, Surfaces, Movement, NOISE, Ping Pong Pergola, Bus Stop, SP Chair,
+Spaces, Loveseat, both Vessels and West of the Sierras. Robert said to include Hermes, knowing the
 repository is public. The H&M album is a 2022 job, not the 2024 one; unused.
 
 **Only existing drafts get filled** (Robert, 2026-12-26): add no new projects.
@@ -90,8 +90,12 @@ Work logo and sponsor strip, and collages of pictures already used.
   Sketches, Misc, Prompt, Ping Pong Pergola. Riso, Movement and
   NOISE are dated by his Photos library
 - Surfaces: some of the added paintings may not be acrylic on panel
-- Renders with no project to go in: moss screens, ribbed lamps, a woven basket,
-  black letter forms, a blue stacked block. They would need new projects
+
+**New projects suggested, none started** (2026-12-26, from Photos albums with
+almost nothing on the site; each waits for his yes): Bowls (Clay), Side Table
+(Box), Objects (Renders, Cups), Cut Paper (2020 / quarantine work), Characters,
+On Film (film photos). Weaker: Tiles, a 2020 lounge chair, Hex Seat, the 2022
+H&M job. Type Loop would suit Movement better than a page of its own
 - Icons: any project showing a plain letter
 - Larger originals: Scaife (two are under 820px), Alpha's Bet (two are 568px),
   VCA, Puma (1280px)
