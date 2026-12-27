@@ -76,8 +76,8 @@ Work logo and sponsor strip, and collages of pictures already used.
 
 **Gaps he can fill**
 - SP Chair: the words say aluminum frame, the parts drawing says 316L stainless
-- H&M: his 2026 appendix says Times Square and SoHo, the photo folder says 5th
-  Avenue; the site says 5th Avenue and SoHo
+- H&M: the page says Times Square and SoHo (Robert, 2026-12-26). Most of its
+  photos come from a folder named "5th AVENUE STORE"
 - Words: Gay Harlem Renaissance, State Street and Ping Pong Pergola have credits
   only. The other Build credits come from his 2026 appendix
 - Dates read off file dates, not off anything he wrote: Sketchbook, Drafting
