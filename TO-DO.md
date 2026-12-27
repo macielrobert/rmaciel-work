@@ -55,7 +55,7 @@ copy and not committed.
 - [ ] The landing page, the pages and dots, no dark mode
 - [ ] Build: Karl Lagerfeld, The Calculated Curve, Alpha's Bet Is Not Over Yet,
       (Re)Generations, Book of Hov, Nature's Engineers Makerspace, Scaife
-      Seating, Gay Harlem Renaissance, H&M, Hall of Human Origins, Shaping the
+      Seating, Gay Harlem Renaissance, H&M, Hermes, Hall of Human Origins, Shaping the
       Future Through Tradition, James Casebere, Lexus ON/, Light Work, Maria
       Nila, Nike, Pieter Schoolwerth, Puma, State Street, VCA
 - [ ] Design: Bus Stop, Canopy, Ping Pong Pergola, Loveseat, Picnic Basket,
@@ -67,7 +67,9 @@ copy and not committed.
 **Puma:** the photos come from folders named "not approved by client to use".
 Robert said to use them anyway (2026-12-21).
 
-**Hidden, still empty:** Hermes (no pictures in the studio folder).
+**From his Photos library** (2026-12-26, he gave access): Hermes, Karl Lagerfeld,
+Prototype, Lexus ON/ and Light Work. Robert said to include Hermes, knowing the
+repository is public. The H&M album is a 2022 job, not the 2024 one; unused.
 
 **Only existing drafts get filled** (Robert, 2026-12-26): add no new projects.
 Every picture on the Squarespace site was compared with the preview that day.
@@ -78,6 +80,8 @@ Work logo and sponsor strip, and collages of pictures already used.
 - SP Chair: the words say aluminum frame, the parts drawing says 316L stainless
 - H&M: the page says Times Square and SoHo (Robert, 2026-12-26). Most of its
   photos come from a folder named "5th AVENUE STORE"
+- Hermes: his role and the locations. "Production: TwoSeven" is read off the
+  folder the project sits in
 - Words: Gay Harlem Renaissance, State Street and Ping Pong Pergola have credits
   only. The other Build credits come from his 2026 appendix
 - Dates read off file dates, not off anything he wrote: Sketchbook, Drafting
