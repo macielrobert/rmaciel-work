@@ -57,7 +57,7 @@ copy and not committed.
       (Re)Generations, Book of Hov, Nature's Engineers Makerspace, Scaife
       Seating, Gay Harlem Renaissance, H&M, Hermes, Hall of Human Origins, Shaping the
       Future Through Tradition, James Casebere, Lexus ON/, Light Work, Maria
-      Nila, Nike, Pieter Schoolwerth, Puma, State Street, VCA, Freedom of Speech
+      Nila, Nike, Pieter Schoolwerth, Puma, State Street, VCA, Custom Hinge
 - [ ] Design: Bus Stop, Canopy, Ping Pong Pergola, Loveseat, Picnic Basket,
       Picnic Table, Ring, SP Chair, Spaces, Vessels, Drafting Sketches, Objects,
       Graphics
@@ -84,11 +84,16 @@ chair, which he did not recognise from the name.
 **From his saved Instagram posts** (Robert, 2026-12-26: "I need to use" them):
 12 posts by TwoSeven, Darren S. Higgins, New Project and Tei Carpenter. None
 were posted by Blamo, Carnegie or AMNH themselves. H&M used the full-size
-originals in his studio folder; the rest are Instagram's copies. New page: Freedom of
-Speech (Sho Shibuya). Left out: a Dior window that was a stray advert, the
-Flight Into Egypt poster and a Kara Walker drawing, and three workshop photos
-from June 2024 that name no project (an arched panel, a shelving wall, a steel
-ring).
+originals in his studio folder; the rest are Instagram's copies. New page: Custom
+Hinge, 2025 (his appendix's name for the Sho Shibuya job). Left out: a Dior
+window that was a stray advert, and three workshop photos from June 2024 whose
+project he does not know.
+
+**Photo credits** (Robert, 2026-12-29: he has permission for all of them;
+credit every photographer and contributor the way his appendix does). Names
+come from the photo files and the posts: Bruce M. White, Katherine Marks, Paul
+Lachenauer, Zachary Riggleman, Mario Gallucci, Maria Prieto, Darren S. Higgins,
+Winston Williams.
 
 **Video, once Cloudflare is set up:** the reel on his Squarespace site, and
 other videos he will name.
@@ -103,11 +108,9 @@ Work logo and sponsor strip, and collages of pictures already used.
 - H&M: the page says Times Square and SoHo (Robert, 2026-12-26). Most of its
   photos come from a folder named "5th AVENUE STORE", and New Project's own
   caption says Nolita (Broome Street pop-up), Broadway SoHo and 5th Avenue
-- Freedom of Speech: his role, and what was made besides the hinged frames
-- (Re)Generations: his folder has eight professional photos marked
-  "© Bruce M. White". Not used until he says he has permission
-- Photographers to clear before launch: Maria Prieto (VCA), Darren S. Higgins
-  (Hermes), Brooklyn Children's Museum
+- Photographers still unknown: the press-style pictures on Karl Lagerfeld and
+  Lexus ON/, the other Scaife pictures, and VCA's older 5th Avenue windows.
+  Their files name nobody
 - Hermes: his role and the locations. "Production: TwoSeven" is read off the
   folder the project sits in
 - Words: Gay Harlem Renaissance, State Street and Ping Pong Pergola have credits
