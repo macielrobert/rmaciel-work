@@ -149,7 +149,9 @@ memory: what one learned in a conversation, the other never sees.
   stays as the fallback and the schema of record. How efficiently the running
   app works is his stated priority.
 - **Standing holds**, until Robert lifts them himself:
-  - Harvest's output stays unpublished until Harvest works the way he wants.
+  - Content is published project by project, once he approves its preview
+    (Robert, 2026-12-21; lifts the old hold on Harvest's output). The list
+    is `TO-DO.md`, LEFT TO PUBLISH.
     Leave his uncommitted files under `content/` and `images/` alone, and do
     not list publishing as something needed from him.
   - NOISE's alt text is tabled. He rejected drafted alt text on 2026-10-10 —
@@ -183,7 +185,7 @@ prototype cycle.
    not have to choose a package or resolve an unexplained technical question.
 4. **Test difficult cases before broad rollout.** Include long and sparse
    content, varied image shapes and collection sizes, failed saves, unsaved
-   project switches, keyboard use, both themes, and relevant viewport sizes.
+   project switches, keyboard use, and relevant viewport sizes.
    Use the existing test records and applicable regression checks.
 5. **Record decisions and evidence, then deliver focused PRs.** Present
    concrete designs with recommended defaults. Record accepted choices,
@@ -227,19 +229,17 @@ commits end in `[skip ci]`. All content, publishing, and DNS holds still apply.
    was handed each one as an element of its own (2026-10-11). Turning churn
    back on brings that back — give the split copy a plain twin for screen
    readers in the same change.
-5. **Image expand.** In-flow view swap inside the window; swipe to navigate;
-   two-scope exits (`←` local, `×` global). **Except the Project layout on a
-   wide screen** (Robert, 2026-10-12): there opening a picture changes only
-   the picture — the words stay, the caption sits at their foot beside the
-   strip as `↖ caption`, and there is no `←` control (Esc still pops a
-   level). `wordsStay()` in `index.html`, "THE PICTURE VIEW" in its CSS.
-6. **Theme.** Follows device `prefers-color-scheme`. Two CSS variables plus one
-   shader uniform recolor everything. The greys are neither, and nothing
-   theme-swaps them: `--text-2` (117,117,126) is the grey of WORDS, the one
-   grey that clears 4.5:1 on both black and white (Robert, 2026-10-10), and
-   `--accent-rgb` is the grey of lines, decoration and the icon row, the one
-   place that colour is written. `STYLE-GUIDE.md`, Colour, has the measurements.
-7. **Routing.** `#section/slug/image` mirrors state. The URL never becomes a
+5. **Pages and image expand.** A Project is a run of **pages** turned
+   sideways (swipe, arrow keys, click, dots). Each picture's `page` value says
+   how it sits: `full`, `words`, `half`, `whole`. `toPages()` in `index.html`;
+   check it with `node tools/check-pages.js`. In a Collection a picture still
+   opens in the window: swipe or dots to navigate, `←` back, `×` close.
+6. **Theme.** One: black on white (Robert, 2026-12-21). The CSS variables
+   `--bg` / `--ink` and the shader's `BG` / `INK` / `DIM` hold it. `--text-2`
+   (117,117,126) is the grey of WORDS and `--accent-rgb` the grey of lines,
+   decoration and the icon row. `STYLE-GUIDE.md`, Colour.
+7. **Routing.** `#section/slug/N` mirrors state: page N of a
+   Project, picture N of a Collection. The URL never becomes a
    second way of setting state.
 
 Plus two parallel layers that exist for resilience:
@@ -260,11 +260,11 @@ understanding why it exists will reintroduce a solved bug.
 ### Layout
 
 - **The taskbar rule.** Things have a fixed size; only the *count* adapts.
-  Applied to the icon cell (`CELL_PX` 50), the wordmark (160 x 24), the
-  stage (720, the first picture and an opened one alike), the thumbnail strip
-  (86 tall at most), a Collection's cell (200 cropped, a 160 row whole), and
-  body copy (`--measure` 31em). Extra viewport
-  becomes space, never a bigger element.
+  Applied to the icon cell (`CELL_PX` 50), the wordmark (160 x 24), a
+  Collection's cell (200 cropped, a 160 row whole), and body copy
+  (`--measure` 31em). Extra viewport becomes space, never a bigger element.
+  **The rule stops at the picture** (Robert, 2026-12-21): a Project's picture
+  is the work, and gets the room there is.
 - **The band is what says where a section ends.** The row always shows every
   project, so a footer link does two things: it scrolls that section's first
   icon to the left margin — plus `ROW_SNAP_INSET`, which keeps it out of the
@@ -376,8 +376,7 @@ understanding why it exists will reintroduce a solved bug.
   canvas is always the full available width — a row that continues past the
   right edge cannot stop short of it (`ROW_*` knobs in `index.html`).
   Note the name collision the code avoids: the *carousel* in this file has
-  always been the image strip at the foot of the window (`#nl-car`,
-  `--car-h`). The menu row is `ROW_` / `row`, never `car`.
+  been a Collection's grid of pictures (`#nl-car`). The menu row is `ROW_` / `row`, never `car`.
 - **The faded edge IS the scroll affordance, and the wheel is the control.**
   The menu row dissolves into the background at BOTH edges, always, one PITCH
   wide. It used to say "this much travel is left this way" and ramp out as you
@@ -459,12 +458,9 @@ understanding why it exists will reintroduce a solved bug.
   width of a zero, so it is `31em` and measured at 66 characters by counting
   at the 12px body (UX-4; it was 33em, 67 characters at 11px).
   Re-tune by counting, never by arithmetic.
-- **A picture does not move when it is opened (UX-4).** The Project layout's
-  first picture and an opened picture are drawn in ONE box, from its top
-  left: the left column in landscape, under the title in portrait. The
-  picture view's title row is the overview's title row (same height, same
-  20px under it), so nothing below it shifts. The picture used to sit left
-  and jump right when opened.
+- **Dots, not thumbnails** (Robert, 2026-12-21). Past `DOTS_MAX` they become a
+  "12 / 142" count. A page is never cropped on a phone; only `full` crops, and
+  only on a wide screen, so a picture that cannot lose its edges is `whole`.
 - **Missing content stays missing (UX-4).** No pictures means the Text
   layout; no detail lines or description means none is drawn; no wordmark
   means none. The placeholder generators that filled them are deleted.
@@ -477,8 +473,9 @@ understanding why it exists will reintroduce a solved bug.
   JPG becomes a solid block.
 - **Pictures are asked for before they are wanted.** Four tiers in
   `index.html` ("loading order"): every project's first screen once the page
-  has loaded; on-screen thumbs before off-screen ones when a project opens;
-  the full-size picture on thumb PRESS; one swipe either side while expanded.
+  has loaded; the page that is up, then the rest in order, when a project
+  opens; a Collection's on-screen cells before off-screen ones, and its
+  full-size picture on PRESS.
   The Image objects are HELD for the page's lifetime: the host serves
   `max-age=0`, so a URL dropped from memory costs a fresh round trip. Nothing
   is ever held back to save bytes — the volume is meant to land at once.
@@ -492,13 +489,7 @@ understanding why it exists will reintroduce a solved bug.
   stack, which resolves each independently, so the two halves of one control
   came from different fonts. It is now two borders on a rotated box: one shape,
   180 degrees apart, mirrors by construction.
-- **The theme is TWO classes, `.light` and `.dark`, and the second is not
-  redundant.** A media query carries no specificity, so on a light device the
-  only thing that can outrank the pre-boot `@media (prefers-color-scheme:
-  light)` block is a class on the same id. With `.light` alone, JS could turn
-  the theme light and never back — invisible while JS only ever agrees with the
-  device, and a split page the moment it does not.
-- **Controls never churn.** `×`, `←`, the caret, thumbs, footer,
+- **Controls never churn.** `×`, `←`, the caret, dots, footer,
   copyright, focus marks. They appear and disappear with their views but stay
   resolved. Content churns; controls do not. (With `TEXT_CHURN` off, nothing
   in the DOM churns — the rule still governs the icons, and still governs the
@@ -578,6 +569,8 @@ understanding why it exists will reintroduce a solved bug.
 | Caret or arrow indicators on the section wheel | Same answer the menu row gave, and for more reason: the half-lit neighbours already name what is above and below |
 | A `|` divider in the footer at every width | On a wide screen the two ends already say where the sections stop and the fixtures begin. A mark that repeats what the layout says is furniture — the same answer the menu row gave the arrows |
 | A secondary grey per theme | Robert chose one fixed grey (2026-10-10). `rgb(117,117,126)` clears 4.5:1 on both fields; a pair would mean two values to keep in step, and a theme swap for a colour that is meant to be neither |
+| A thumbnail strip in a project | Robert hates it, and it shrank the work to pay for navigation. Dots (2026-12-21) |
+| Dark mode | Removed altogether (Robert, 2026-12-21). One theme, judged once, for the site and Harvest |
 | Placeholder pictures and wordmarks for missing content | They were on the live site standing in for the work, where they read as the work. Deleted in UX-4; a sparse project shows what exists |
 | The wordmark in the picture's place | A client's logo stood where its work should have been. The wordmark sits with the facts (UX-4) |
 | Hanging the ← in the margin beside the title | Would keep the title from shifting sideways when a picture opens, but the 22px window padding cannot hold a 13px arrow and its keyboard outline: clipped on a phone, crossing the title on a laptop |
@@ -592,14 +585,6 @@ understanding why it exists will reintroduce a solved bug.
   make a non-obvious choice, write down what you didn't do and why. Do not
   strip or condense existing comments.
 - **`?nogl`** on the URL forces the no-WebGL fallback for testing.
-- **`?light`** / **`?dark`** pin the theme, for testing on a browser that will
-  not give you the other one — Chrome mobile in an Incognito window reports
-  dark whatever the phone is set to, which puts every light-mode path out of
-  reach on the device this site is built for first. The theme still follows the
-  device otherwise; while a pin is set the live listener is not attached. The
-  address-bar tint keeps following the device either way — the theme-color
-  metas are media-scoped and the browser picks between them itself.
-  `location.search` only, same rule as `?wheel`.
 - **`?wheel`** on the URL pins the vertical wheel at every width (it shows
   on its own on phones once there are more than three sections).
   `location.search` only, never the hash — a project slugged `wheel` would

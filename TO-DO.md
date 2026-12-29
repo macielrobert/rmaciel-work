@@ -42,6 +42,96 @@ These never change and apply at every phase below.
 
 ---
 
+## LEFT TO PUBLISH (running list, started 2026-12-21)
+
+The launch set: the 15 projects in the 2025 PDF, plus Toner and Light Work.
+Harvest's own project comes later. Each one: choose the pictures, name their
+pages, draft the words from the PDF (`NOTES-PDF-HARVEST.md`), show Robert a
+preview, publish on his yes. "Waiting" pictures are saved in the main working
+copy and not committed.
+
+**In the preview, waiting for his yes** (draft PR #67; filled in broad strokes
+2026-12-21, styling and tuning come after)
+- [ ] The landing page, the pages and dots, no dark mode
+- [ ] Build: Karl Lagerfeld, The Calculated Curve, Alpha's Bet Is Not Over Yet,
+      (Re)Generations, Book of Hov, Nature's Engineers Makerspace, Scaife
+      Seating, Gay Harlem Renaissance, H&M, Hermes, Hall of Human Origins, Shaping the
+      Future Through Tradition, James Casebere, Lexus ON/, Light Work, Maria
+      Nila, Nike, Pieter Schoolwerth, Puma, State Street, VCA, Custom Hinge
+- [ ] Design: Bus Stop, Canopy, Ping Pong Pergola, Loveseat, Picnic Basket,
+      Picnic Table, Ring, SP Chair, Spaces, Vessels, Drafting Sketches, Objects,
+      Graphics
+- [ ] Art: Daily Shapes, Drawings, Misc, Movement, NOISE, Posters, Prompt,
+      Prototype, Riso, Sketchbook, Surfaces, Toner, Vessels, West of the Sierras,
+      Characters, On Film
+- [ ] About, in the words from his Squarespace site
+
+**Puma:** the photos come from folders named "not approved by client to use".
+Robert said to use them anyway (2026-12-21).
+
+**From his Photos library** (2026-12-26, he gave access): Hermes, Karl Lagerfeld,
+Prototype, Lexus ON/, Light Work, Puma, Riso, Drawings, Drafting
+Sketches, Surfaces, Movement, NOISE, Ping Pong Pergola, Bus Stop, SP Chair,
+Spaces, Loveseat, both Vessels and West of the Sierras. Robert said to include Hermes, knowing the
+repository is public. The H&M album is a 2022 job, not the 2024 one; unused.
+
+**New projects he approved** (Robert, 2026-12-26): Objects, Characters, On Film,
+Graphics. Design's Vessels became the wedding bowls, and its Picnic Basket
+pictures moved to Objects. The 2020 drawings went into Misc. Left out by him:
+the side table, fluted tiles, Type Loop, hex seat. Undecided: the 2020 lounge
+chair, which he did not recognise from the name.
+
+**From his saved Instagram posts** (Robert, 2026-12-26: "I need to use" them):
+12 posts by TwoSeven, Darren S. Higgins, New Project and Tei Carpenter. None
+were posted by Blamo, Carnegie or AMNH themselves. H&M used the full-size
+originals in his studio folder; the rest are Instagram's copies. New page: Custom
+Hinge, 2025 (his appendix's name for the Sho Shibuya job). Left out: a Dior
+window that was a stray advert, and three workshop photos from June 2024 whose
+project he does not know.
+
+**Photo credits** (Robert, 2026-12-29: he has permission for all of them;
+credit every photographer and contributor the way his appendix does). Names
+come from the photo files and the posts: Bruce M. White, Katherine Marks, Paul
+Lachenauer, Zachary Riggleman, Mario Gallucci, Maria Prieto, Darren S. Higgins,
+Winston Williams.
+
+**Video, once Cloudflare is set up:** the reel on his Squarespace site, and
+other videos he will name.
+
+**Otherwise only existing drafts get filled** (Robert, 2026-12-26).
+Every picture on the Squarespace site was compared with the preview that day.
+Left out on purpose: the Picnic Basket thesis's pages of plain text, the Light
+Work logo and sponsor strip, and collages of pictures already used.
+
+**Gaps he can fill**
+- SP Chair: the words say aluminum frame, the parts drawing says 316L stainless
+- H&M: the page says Times Square and SoHo (Robert, 2026-12-26). Most of its
+  photos come from a folder named "5th AVENUE STORE", and New Project's own
+  caption says Nolita (Broome Street pop-up), Broadway SoHo and 5th Avenue
+- Photographers still unknown: the press-style pictures on Karl Lagerfeld and
+  Lexus ON/, the other Scaife pictures, and VCA's older 5th Avenue windows.
+  Their files name nobody
+- Hermes: his role and the locations. "Production: TwoSeven" is read off the
+  folder the project sits in
+- Words: Gay Harlem Renaissance, State Street and Ping Pong Pergola have credits
+  only. The other Build credits come from his 2026 appendix
+- Dates read off file dates, not off anything he wrote: Sketchbook, Drafting
+  Sketches, Misc, Prompt, Ping Pong Pergola. Riso, Movement and
+  NOISE are dated by his Photos library
+- Surfaces: some of the added paintings may not be acrylic on panel
+- Vessels (Design): how to credit his collaborator on the bowls. The page says
+  only "a collaboration" until he decides
+- Graphics: no dates on the page. Robert: his own sketches, no clients
+- Icons: any project showing a plain letter
+- Larger originals: Scaife (two are under 820px), Alpha's Bet (two are 568px),
+  VCA (two are 722px), Puma (1280px), and the Instagram copies in Alpha's Bet
+  (568px), Scaife (619px) and Nature's Engineers (566px)
+
+**Before the domain moves, his to give:** the contact address, the About text,
+the favicon and the 404 page.
+
+---
+
 ## CURRENT — Shared UX plan: portfolio + Harvest (2026-10-10)
 
 **Requested by Robert:** make the site and Harvest follow one style guide,

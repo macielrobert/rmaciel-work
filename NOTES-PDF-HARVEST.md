@@ -187,8 +187,8 @@ Pages 18–19. `.mdoc` exists, `section: art`.
 
 Pages 20–22. `.mdoc` exists, `section: design`.
 
-⚠️ **Name mismatch.** The PDF calls it *Picnic Table* throughout; the site says
-`PICNIC BASKET`. Same work, or two? Slug is `picnic-basket` and frozen either way.
+**Two works** (settled 2026-12-21 from his own files). These pages are
+*Picnic Table*, slug `picnic-table`; `PICNIC BASKET` is a separate piece.
 
 | Page | Asset |
 |---|---|

@@ -1888,6 +1888,9 @@ async function turn(src, deg) {
    project's fields were already saved. The save asks again, for anything
    changed since. `missing` (works without alt text) no longer stops it
    (Robert, 2026-10-11): Save says which they are, and saves. */
+// The ANIM flag sits in the header, right after the size.
+const animatedWebp = f => { const b = Buffer.alloc(64), d = fs.openSync(f); try { fs.readSync(d, b); } finally { fs.closeSync(d); } return b.toString('latin1', 8, 12) === 'WEBP' && b.includes('ANIM'); };
+
 async function worksCheck(slug) {
   const o = state.organize?.[slug];
   if (!o) throw new Error('Open the project in Edit first.');
@@ -1895,17 +1898,21 @@ async function worksCheck(slug) {
   const keep = o.stacks.filter(t => !t.removed && byKey.has(t.keeper));
   const n = (t) => o.stacks.indexOf(t) + 1;
   const missing = keep.filter(t => !String(t.alt || '').trim() || !realName(t.alt.trim()));
-  // turn() goes through sips, which writes one frame of a GIF: refused here,
-  // before anything is copied, rather than flattening the animation
-  const isGif = (m) => { const p = String(m.path || m.src); return /\.gif$/i.test(isRemote(p) ? p.split(/[?#]/)[0] : p); };
-  const turnedGif = keep.find(t => t.rotate && isGif(byKey.get(t.keeper)));
-  const problem = turnedGif ? `Work ${n(turnedGif)} is a GIF, and turning one would keep a single frame. Turn it back, or turn the GIF itself before adding it.` : null;
+  // turn() goes through sips, which writes one frame of an animation: refused
+  // here, before anything is copied, rather than flattening it
+  const moves = (m) => { const p = String(m.path || m.src); return /\.gif$/i.test(isRemote(p) ? p.split(/[?#]/)[0] : p) || animatedWebp(m.file); };
+  const turned = keep.find(t => t.rotate && moves(byKey.get(t.keeper)));
+  const problem = turned ? `Work ${n(turned)} is an animation, and turning one would keep a single frame. Turn it back, or turn the original before adding it.` : null;
   const file = path.join(PROJECTS, slug + '.mdoc');
   const { data, body } = readMdoc(file);
   const keptSite = new Set(keep.map(t => byKey.get(t.keeper)).filter(m => m.kind === 'site').map(m => m.src));
   const dropped = (data.images || []).map(i => i.src).filter(src => !keptSite.has(src));
   return { o, byKey, keep, n, missing, problem, file, data, body, dropped };
 }
+
+// How each picture on the site sits on its page (index.html, PAGES). Edit has
+// no control for it yet, so a save must carry it across or it is lost.
+const pagesOf = data => new Map((data.images || []).filter(i => i.page).map(i => [i.src, i.page]));
 
 async function saveOrganize(slug, confirmed) {
   if (!state.organize?.[slug]) throw new Error('Open the project in Edit first.');
@@ -1914,7 +1921,7 @@ async function saveOrganize(slug, confirmed) {
   if (problem) throw new Error(problem);
   if (dropped.length && !confirmed) return { confirm: dropped.length };
 
-  const images = [], copied = [];
+  const images = [], copied = [], pageOf = pagesOf(data);
   try {
     for (const t of keep) {
       const m = byKey.get(t.keeper);
@@ -1928,6 +1935,7 @@ async function saveOrganize(slug, confirmed) {
       if (t.rotate) src = await turn(src, t.rotate);
       const rec = { src, alt: String(t.alt || '').trim() };   // empty until written: build.js and the site take that (see build.js)
       if (String(t.caption || '').trim()) rec.caption = t.caption.trim();
+      if (pageOf.get(m.src)) rec.page = pageOf.get(m.src);
       images.push(rec);
     }
   } catch (e) { for (const d of copied) fs.rmSync(d, { recursive: true, force: true }); throw e; }
@@ -2422,6 +2430,7 @@ async function previewWorks(slug) {
   if (!state.organize?.[slug]) return null;
   const ms = await members(slug), byKey = new Map(ms.map(m => [m.key, m])), files = [];
   const keep = state.organize[slug].stacks.filter(t => !t.removed && byKey.has(t.keeper));
+  const pageOf = pagesOf(readMdoc(projectFile(slug)).data);
   const images = await Promise.all(keep.map(async (t, i) => {
     const m = byKey.get(t.keeper);
     let src = m.src;
@@ -2432,6 +2441,7 @@ async function previewWorks(slug) {
     }
     const rec = { src, alt: String(t.alt || '').trim() };   // as Save writes it, empty or not
     if (String(t.caption || '').trim()) rec.caption = t.caption.trim();
+    if (pageOf.get(m.src)) rec.page = pageOf.get(m.src);
     return rec;
   }));
   return { images, files };

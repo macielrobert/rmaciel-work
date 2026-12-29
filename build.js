@@ -255,7 +255,7 @@ function measure(src, label) {
   if (ext === '.gif') return gifSize(buf, `${label}: ${src}`);
   fail(
     `${label}: cannot measure "${src}" — only PNG, JPEG, WebP and GIF can be read from the file header. ` +
-    `Strip images REQUIRE a ratio, so this format cannot be used there. Re-export as PNG or JPEG. ` +
+    `Images REQUIRE a ratio, so this format cannot be used there. Re-export as PNG or JPEG. ` +
     `(Icons and wordmarks are exempt and may be SVG.)`
   );
 }
@@ -457,6 +457,11 @@ function buildImages(p, label) {
     const alt = String(im.alt ?? '').trim();
     const rec = { src, ratio: measure(src, where), alt };
     if (im.caption && String(im.caption).trim()) rec.caption = String(im.caption).trim();
+    // how it sits on its page (index.html, PAGES). Empty means the site picks.
+    if (im.page) {
+      if (!['full', 'words', 'half', 'whole'].includes(im.page)) fail(`${where}: unknown page "${im.page}" — expected full, words, half or whole`);
+      rec.page = im.page;
+    }
     return rec;
   });
 }

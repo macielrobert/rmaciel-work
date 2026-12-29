@@ -266,7 +266,7 @@ export default config({
         layout: fields.select({
           label: 'Layout',
           description:
-            'Project: the first picture large, the rest in a strip. Collection: every picture in a grid. Text: words only.',
+            'Project: a run of pages, one picture or two to each. Collection: every picture in a grid. Text: words only.',
           options: [
             { label: 'Project', value: 'standard' },
             { label: 'Collection', value: 'grid' },
@@ -347,6 +347,17 @@ export default config({
             }),
             alt: fields.text({ label: 'Alt text' }),
             caption: fields.text({ label: 'Caption' }),
+            page: fields.select({
+              label: 'On its page (Project layout)',
+              options: [
+                { label: 'Automatic', value: '' },
+                { label: 'Fills the page', value: 'full' },
+                { label: 'Beside the words', value: 'words' },
+                { label: 'Half a page', value: 'half' },
+                { label: 'Whole, for drawings', value: 'whole' },
+              ],
+              defaultValue: '',
+            }),
           }),
           { label: 'Images', itemLabel: (p) => p.fields.alt.value || 'Image' },
         ),

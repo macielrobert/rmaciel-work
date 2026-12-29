@@ -13,10 +13,9 @@
   @font-face { font-family:'PP Neue Montreal'; src:url('/fonts/PPNeueMontreal-Book.woff2') format('woff2'); font-weight:400; }
   @font-face { font-family:'PP Neue Montreal'; src:url('/fonts/PPNeueMontreal-Bold.woff2') format('woff2'); font-weight:700; }
   @font-face { font-family:'PP Neue Montreal'; src:url('/fonts/PPNeueMontreal-Italic.woff2') format('woff2'); font-weight:400; font-style:italic; }
-  :root { --bg:#000; --ink:#fff; --accent-rgb:143,143,153;
+  :root { --bg:#fff; --ink:#000; --accent-rgb:143,143,153;
           --text-2:rgb(117,117,126); --edge:rgb(var(--accent-rgb)); --rule:rgba(var(--accent-rgb), 0.5);
           --m:20px; --measure:31em; }
-  @media (prefers-color-scheme: light) { :root { --bg:#fff; --ink:#000; } }
   * { box-sizing:border-box }
   /* hidden means hidden: the display:block given to every input below would otherwise win over it */
   [hidden] { display:none !important; }
